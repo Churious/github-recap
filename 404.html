@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub 연말 리캡</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}</style>
+<script>
+var m=location.pathname.match(/^(.*\/)share\/([A-Za-z\d-]{1,39})\/?$/),q=new URLSearchParams(location.search);
+if(m){q.set('share',m[2]);location.replace(m[1]+'?'+q)}
+</script></head><body><p id="p"></p><script>
+if(!m){var a=document.createElement('a');a.href='/github-recap/';a.textContent='GitHub 연말 리캡 / GitHub Year in Review';document.getElementById('p').append('페이지를 찾을 수 없습니다. Page not found. ',document.createElement('br'),a)}
+</script></body></html>

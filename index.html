@@ -5,8 +5,8 @@
 <meta name="description" content="GitHub 아이디를 넣으면 한 해를 돌아보는 연말 리캡">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#17181b;--sub:#62646c;--line:#e6e7ea;--soft:#f4f5f6;--g0:#ebedf0;--g1:#aceebb;--g2:#4ac26b;--g3:#1f883d;--g4:#116329;--on:#fff}
-:root[data-mode=dark]{color-scheme:dark;--bg:#121316;--ink:#f1f2f4;--sub:#a2a5ae;--line:#2b2d33;--soft:#1c1e22;--g0:#24262b;--g1:#0e4429;--g2:#006d32;--g3:#2ea043;--g4:#56d364;--on:#08130b}
+:root{color-scheme:light;--bg:#fff;--ink:#17181b;--sub:#62646c;--line:#e6e7ea;--soft:#f4f5f6;--g0:#ebedf0;--g1:#aceebb;--g2:#4ac26b;--g3:#1f883d;--g4:#116329;--on:#fff;--card:#fff;--lift:0 0 0 1px #17181b12,0 6px 20px #17181b14;--glow:.22}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121316;--ink:#f1f2f4;--sub:#a2a5ae;--line:#2b2d33;--soft:#1c1e22;--g0:#24262b;--g1:#0e4429;--g2:#006d32;--g3:#2ea043;--g4:#56d364;--on:#08130b;--card:#1f2126;--lift:0 0 0 1px #ffffff14,0 6px 20px #0005;--glow:.3}
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -20,8 +20,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--g3);outline-off
 #home .wrap{padding-bottom:40px;grid-template-columns:minmax(0,560px);justify-content:center}
 h1{font-size:clamp(30px,8.4vw,46px);font-weight:700;line-height:1.28;letter-spacing:-.035em}
 form{display:flex;gap:8px;max-width:440px;margin-top:8px}label{display:block;margin-top:28px;font-size:15px;color:var(--sub)}
-#gid{flex:1;height:52px;border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--soft)}#gid::placeholder{color:var(--sub);opacity:.8}
-#go{height:52px;border-radius:12px;padding:0 20px;background:var(--ink);color:var(--bg);font-weight:600;white-space:nowrap}#go:disabled{opacity:.5}
+#gid{flex:1;height:52px;border:1px solid var(--line);border-radius:99px;padding:0 22px;background:var(--card)}#gid::placeholder{color:var(--sub);opacity:.8}
+#go{height:52px;border-radius:99px;padding:0 24px;background:var(--g3);color:var(--on);font-weight:600;white-space:nowrap}#go:disabled{opacity:.5}
 #msg{font-size:15px;color:var(--sub);margin-top:12px;min-height:3.2em;max-width:440px}
 #still{max-width:440px;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}#wake{margin-top:10px;height:44px;padding:0 16px;border-radius:10px;background:var(--g3);color:var(--on);font-weight:600}
 .cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:clamp(1px,.28vw,3px);width:100%}
@@ -44,52 +44,64 @@ h2{font-size:17px;font-weight:500;color:var(--sub);line-height:1.5}
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.types div{background:var(--soft);border-radius:12px;padding:12px 2px;text-align:center;font-size:clamp(13px,3.7vw,15px);line-height:1.4;color:var(--sub);transition:background .25s,color .25s,opacity .5s}
 .types .hot{background:var(--g3);color:var(--on);transition-duration:.06s}.types.end div:not(.hot){opacity:.4}
 .q{font-size:clamp(32px,9vw,50px)!important}.say{min-height:3.2em}.say strong{font-weight:650}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts button{display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 14px;border-radius:14px;background:var(--bg);border:2px solid var(--ink);font-size:19px;font-weight:600;text-align:left;transition:background .2s,border-color .2s,color .2s,transform .15s}.opts span{overflow-wrap:anywhere;line-height:1.3}
-.opts b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700;transition:inherit}.opts button:not(:disabled):hover{border-color:var(--g3);background:color-mix(in srgb,var(--g3) 10%,var(--bg))}.opts button:not(:disabled):hover b{background:var(--g3);color:var(--on)}.opts button:active{transform:scale(.97)}
-.opts button:disabled{cursor:default;color:var(--sub);border-color:var(--line)}.opts button:disabled b{background:var(--soft);color:var(--sub)}.opts .yes{background:var(--g3)!important;border-color:var(--g3)!important;color:var(--on)!important}.opts .yes b{background:var(--on)!important;color:var(--g3)!important}.opts .no{border-color:var(--sub)!important}.opts .no span{text-decoration:line-through}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts button{position:relative;display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 20px;border-radius:20px;background:var(--card);box-shadow:var(--lift);font-size:19px;font-weight:600;text-align:left;transition:background .25s,color .25s,box-shadow .25s,transform .2s}.opts span{overflow-wrap:anywhere;line-height:1.3}
+.opts b{flex:none;min-width:14px;font-size:16px;font-weight:700;color:var(--g3)}.opts button:not(:disabled):hover{transform:translateY(-3px);box-shadow:var(--lift),0 0 0 2px var(--g3)}.opts button:not(:disabled):active{transform:scale(.97)}
+.opts button:disabled{cursor:default;color:var(--sub);background:var(--soft);box-shadow:none}.opts button:disabled b{color:var(--sub)}.opts .yes{background:var(--g3)!important;color:var(--on)!important}.opts .yes b{color:var(--on)!important}.opts .no span{text-decoration:line-through}
 .qz{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--ink);font-weight:600}.qz b{background:var(--g3);color:var(--on);font-size:15px;font-weight:650;line-height:1;padding:8px 12px;border-radius:99px}
 .after{margin-top:24px}.after .lang{gap:7px}.lang div.peak u{background:var(--g3)}.after .lang div:first-child:not(.peak) u{background:var(--g2)}
-.hush{position:relative;height:44px;border-radius:12px;background:var(--g1)}.hush i{position:absolute;top:0;bottom:0;background:var(--soft);border-block:1px dashed var(--line);transform-origin:left}.hush b{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px;background:var(--sub)}.hush .back{background:var(--g3)}
+.lull{position:relative}.lull .end{position:relative;margin-left:34px;padding:18px 22px;border-radius:20px;background:var(--card);box-shadow:var(--lift)}.lull .end::before{content:"";position:absolute;left:-34px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:3px solid var(--sub);background:var(--bg)}.lull .back::before{border-color:var(--g3);background:var(--g3)}
+.lull small{font-size:14px;color:var(--sub)}.lull strong{display:block;font-size:26px;font-weight:650;line-height:1.3;letter-spacing:-.03em}.lull .back strong{color:var(--g3)}.lull p{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lull .mid{position:relative;display:flex;align-items:center;height:76px;padding-left:34px;color:var(--sub);font-size:15px}.lull .mid::before{content:"";position:absolute;left:7px;top:-42px;bottom:-42px;width:2px;background:repeating-linear-gradient(var(--sub) 0 3px,transparent 3px 11px);opacity:.6;transform-origin:top}
 .line{position:relative;display:grid;gap:14px;padding-left:22px}.line::before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:2px;background:var(--line)}.line>div{position:relative;display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:16px;line-height:1.45;transition:opacity .5s,transform .5s}.line>div::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--g3)}.line time{color:var(--sub);font-variant-numeric:tabular-nums}.line span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.line .rest{display:block;color:var(--sub);font-size:15px}.line .rest::before{background:var(--bg);border:2px solid var(--sub)}.line .off{opacity:0;transform:translateY(10px)}
-.then q{display:block;quotes:none;font-size:18px;font-weight:550;line-height:1.45;margin:4px 0 8px}.prize strong{display:block;font-weight:650;font-size:17px}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.repo{overflow-wrap:anywhere}.repos{display:grid;gap:8px}.r{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-radius:12px;padding:9px 16px;background:var(--soft);color:inherit;text-decoration:none}.r strong{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r small{flex:none;font-size:14px;color:var(--sub)}
+.then q{display:block;quotes:none;font-size:18px;font-weight:550;line-height:1.45;margin:4px 0 8px}.wins{display:grid}.wins>div{grid-area:1/1;visibility:hidden}.wins>.on{visibility:visible}.wins .name{font-size:clamp(30px,8vw,44px);margin:2px 0 6px}.wins strong{display:block;font-size:clamp(60px,17vw,104px);font-weight:750;line-height:1.1;letter-spacing:-.055em;color:var(--g3);font-variant-numeric:tabular-nums;margin-bottom:14px;transform-origin:left bottom}.wins .long{font-size:clamp(44px,12vw,72px)}.wins p{font-size:19px;font-weight:600}.wins .cut{font-size:16px;font-weight:400;color:var(--sub)}
+.podium{display:grid;gap:10px}.podium button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 22px;border-radius:20px;background:var(--card);box-shadow:var(--lift);text-align:left;transition:background .35s,color .35s,opacity .35s}.podium b{flex:none;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;transition:opacity .35s}.podium .on{background:var(--g3);color:var(--on)}.podium .wait{opacity:.55}.podium .wait b{opacity:0}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.repo{overflow-wrap:anywhere}.repos{display:grid;gap:8px}.r{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-radius:12px;padding:9px 16px;background:var(--soft);color:inherit;text-decoration:none}.r strong{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r b{flex:none;margin-left:auto;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.did{display:flex;gap:28px;margin-top:18px;font-size:17px}.did small{display:block;font-size:14px;color:var(--sub)}.did strong{font-size:34px;font-weight:650;line-height:1.2;letter-spacing:-.03em;margin-right:2px;font-variant-numeric:tabular-nums}.did div:first-child strong{color:var(--g3)}.r strong{flex:0 0 auto;max-width:60%}.r small{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--sub)}
 .face{display:block;border-radius:50%;margin-bottom:18px;background:var(--soft);box-shadow:0 0 0 1px var(--line)}.face.s{width:56px;height:56px;margin-bottom:12px}.lng{color:var(--sub);font-size:15px;margin-top:6px}
 .frame{display:block;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--soft);color:inherit;text-decoration:none;margin-bottom:4px}.frame img{display:block;width:100%;max-height:min(44vh,380px);object-fit:cover;object-position:top}.doc{display:grid;gap:8px;padding:22px 24px;font-size:16px}.doc strong{font-size:22px;font-weight:650;line-height:1.35}.doc>span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub)}
 .codes{display:grid;gap:12px}.code{display:block;background:var(--soft);border-radius:14px;padding:12px 0 12px;color:inherit;text-decoration:none;overflow:hidden}.code .cut{display:block;padding:0 16px 8px;font-size:14px;color:var(--sub)}.code .cut b{color:var(--ink);font-weight:600;margin-right:6px}.code code{display:block;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding","Noto Sans Mono CJK KR",monospace;letter-spacing:0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
 .code i{display:block;font-style:normal;white-space:pre;overflow:hidden}.code s{display:inline-block;width:40px;padding-right:12px;text-align:right;text-decoration:none;color:var(--sub);opacity:.6;user-select:none}.code em{font-style:normal}.code .tc{color:var(--sub)}.code .ts{color:var(--g3)}.code .tk{font-weight:700}a.code:hover .cut,a.frame:hover{text-decoration:underline}a.code:focus-visible,a.frame:focus-visible{outline:2px solid var(--g3);outline-offset:2px}
 a.r:hover strong{text-decoration:underline;text-underline-offset:3px}a.r:focus-visible{outline:2px solid var(--g3);outline-offset:2px}.repos .cap{margin-top:0;padding-inline:16px}
-.month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums;max-width:420px}.month small{font-size:13px;color:var(--sub)}.month span{line-height:clamp(34px,5.4vh,46px);border-radius:12px;color:var(--sub);font-size:15px}.month .on{background:var(--g3);color:var(--on);font-weight:650}
+.vows{display:grid;gap:10px}.vows button{display:block;width:100%;padding:14px 22px;border-radius:20px;background:var(--card);box-shadow:var(--lift);text-align:left;transition:background .3s,color .3s,box-shadow .25s,transform .2s}.vows strong{display:block;font-size:18px;font-weight:650;line-height:1.4}.vows small{display:block;font-size:14px;color:var(--sub);transition:color .3s}.vows button:hover{transform:translateY(-2px);box-shadow:var(--lift),0 0 0 2px var(--g3)}.vows [aria-pressed=true],.vows [aria-pressed=true] small{background:var(--g3);color:var(--on)}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--sub);flex:none}dd{font-size:19px;font-weight:600;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#share{display:block;width:100%;height:50px;margin-top:18px;border-radius:12px;background:var(--g3);color:var(--on);font-weight:600}
-dialog{margin:auto;border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:24px;width:min(680px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 0 0 1px var(--line),0 24px 80px #0006}dialog::backdrop{background:#000a}
-.sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}.shot{height:min(470px,62vh);display:flex;align-items:center;justify-content:center}.shot img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 0 1px var(--line);-webkit-touch-callout:default}
-.do{display:grid;gap:8px}.do h2{color:var(--ink);font-size:22px;font-weight:650;margin-bottom:4px}.do button{height:48px;border-radius:12px;background:var(--soft);font-weight:500}#save{background:var(--g3)!important;color:var(--on);font-weight:600}.do button:disabled{opacity:.5}
-#shape{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:6px}#shape button{height:40px;border-radius:9px;background:none;color:var(--sub)}#shape [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
-#told{font-size:14px;line-height:1.5;color:var(--sub);min-height:3em}#done{background:none!important;color:var(--sub)}
-@media(max-width:600px){dialog{padding:18px}.sh{grid-template-columns:minmax(0,1fr);gap:14px}.shot{height:min(300px,34vh)}.do h2{display:none}.do button{height:46px}}
+#share{display:block;width:100%;height:50px;margin-top:18px;border-radius:99px;background:var(--g3);color:var(--on);font-weight:600}
+#view{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}#card{min-height:0;max-width:min(100%,1080px);max-height:calc(100% - 76px);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 20px 60px #0002;-webkit-touch-callout:default}#vmsg{max-width:26em;text-align:center;color:var(--sub)}#vmsg:empty{display:none}#view div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#view button{height:52px;padding:0 24px;border-radius:99px;font-weight:600;background:var(--card);box-shadow:var(--lift)}#view #full{background:var(--g3);color:var(--on)}
+dialog{margin:auto;border:0;border-radius:28px;background:var(--bg);color:var(--ink);padding:0;width:min(780px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 24px 80px #0005}dialog::backdrop{background:#0008;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.shot{height:min(560px,calc(100vh - 32px));display:flex;align-items:center;justify-content:center;padding:32px;background:var(--soft)}.shot img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 16px 48px #0003;-webkit-touch-callout:default}
+.do{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}.do h2{color:var(--ink);font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.3}.do button{height:52px;border-radius:99px;font-weight:600;transition:background .2s,transform .2s,opacity .2s}.do button:active{transform:scale(.97)}.do button:disabled{opacity:.5}.do .act{display:flex;align-items:center;justify-content:center;gap:8px}.act::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/20px no-repeat;mask:var(--ic) center/20px no-repeat}
+#save{background:var(--g3);color:var(--on)}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo button{background:var(--soft)}.duo button:hover{background:var(--line)}
+#save{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3v9.5M6 9l4 4 4-4M4 16.5h12'/%3E%3C/svg%3E")}#send{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 12.5V3M6 6.5l4-4 4 4M4 10.5v6h12v-6'/%3E%3C/svg%3E")}#text{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='2.5'/%3E%3Cpath d='M13 4.5A1.5 1.5 0 0 0 11.500 3h-7A1.500 1.500 0 0 0 3 4.500v7A1.500 1.500 0 0 0 4.500 13'/%3E%3C/svg%3E")}
+#done{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 5l10 10M15 5 5 15'/%3E%3C/svg%3E");position:absolute;z-index:1;top:14px;right:14px;width:44px;height:44px;gap:0;padding:0;font-size:0;color:var(--sub)}#done:hover{background:var(--soft)}
+#shape{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:99px;padding:4px;margin:4px 0 8px}#shape button{height:42px;color:var(--sub);font-weight:500}#shape [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--lift)}
+#told{font-size:14px;line-height:1.5;color:var(--sub);min-height:3em}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.shot{height:min(380px,46vh);padding:20px}.do{gap:10px;padding:18px 20px 14px}.do h2{display:none}.do button{height:48px}#shape{margin:0}#done{background:var(--card)!important;box-shadow:var(--lift);color:var(--ink)}#told{min-height:1.5em}}@media(max-height:560px){.do{gap:8px;padding:16px 24px}.do button{height:42px}}
 .note{font-size:13px;line-height:1.5;color:var(--sub);margin-top:14px}
 .t .note{max-width:30em}
 @media(min-aspect-ratio:1/1) and (min-width:760px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;column-gap:72px;padding-inline:max(24px,4vw)}}
-@media(max-height:680px),(max-height:780px) and (max-width:600px){.wrap{padding-top:62px;padding-bottom:78px;gap:18px}.list,.repos{gap:5px}.list>div{padding-block:6px}.r{padding:4px 14px}.r strong{font-size:15px}.frame{margin-bottom:0}.frame img{max-height:27vh}.doc{padding:14px 16px;gap:4px}.doc>span{-webkit-line-clamp:3}.lng{display:none}.desc{-webkit-line-clamp:2}.codes{gap:8px}.code{padding:8px 0}.code .cut{padding-bottom:4px}.code code{font-size:12px;line-height:1.5}.face{width:72px;height:72px;margin-bottom:10px}.face.s{display:none}.types div{padding-block:7px}dl div{padding-block:3px}#share{height:44px;margin-top:8px}.g .note{margin-top:6px;line-height:1.35}.bars{height:160px}.line{gap:7px}.line>div{font-size:15px}.line span{-webkit-line-clamp:1}.opts button{min-height:52px;font-size:16px;gap:8px;padding:6px 9px}.opts b{width:28px;height:28px;font-size:14px}.qz{margin-bottom:4px}.after{margin-top:12px}.after .lang{gap:2px}.say{min-height:0}.pair>div{padding:8px 14px!important}.then q{font-size:16px;margin:0 0 2px}.hush{height:26px}.month span{line-height:30px}.cap{margin-top:8px}.lang{gap:6px}.big{font-size:56px}}
+@media(max-height:680px),(max-height:780px) and (max-width:600px){.wrap{padding-top:62px;padding-bottom:78px;gap:18px}.list,.repos{gap:5px}.list>div{padding-block:6px}.r{padding:4px 14px}.r strong{font-size:15px}.frame{margin-bottom:0}.frame img{max-height:27vh}.doc{padding:14px 16px;gap:4px}.doc>span{-webkit-line-clamp:3}.lng{display:none}.did{margin-top:6px;gap:22px;font-size:15px}.did strong{font-size:24px}.did small{font-size:13px;line-height:1.3}.frame img{max-height:22vh!important}.desc{-webkit-line-clamp:2}.codes{gap:8px}.code{padding:8px 0}.code .cut{padding-bottom:4px}.code code{font-size:12px;line-height:1.5}.face{width:72px;height:72px;margin-bottom:10px}.face.s{display:none}.types div{padding-block:7px}dl div{padding-block:3px}#share{height:44px;margin-top:8px}.g .note{margin-top:6px;line-height:1.35}.bars{height:160px}.line{gap:7px}.line>div{font-size:15px}.line span{-webkit-line-clamp:1}.opts button{min-height:52px;font-size:16px;gap:9px;padding:6px 13px;border-radius:16px}.opts b{font-size:14px}.qz{margin-bottom:4px}.after{margin-top:12px}.after .lang{gap:2px}.say{min-height:0}.pair>div{padding:8px 14px!important}.then q{font-size:16px;margin:0 0 2px}.hush{height:26px}.month span{line-height:30px}.cap{margin-top:8px}.lang{gap:6px}.big{font-size:56px}}
 .t .cal{max-width:420px}
-@media(max-aspect-ratio:1/1) and (min-width:600px){.prize{grid-template-columns:1fr 1fr}.wrap dl div{padding-block:7px}.frame img{max-height:25vh}.code code{line-height:1.45}.code{padding-block:8px}.face.s{display:none}}
-@media(max-height:840px) and (max-aspect-ratio:1/1){.code i:nth-child(n+8){display:none}}@media(max-height:680px){.code i:nth-child(n+6){display:none}}@media all{.codes.one i{display:block!important}}
-@media(max-height:680px),(max-height:780px) and (max-width:600px){.prize .cut,.t .cal{display:none}.prize small{font-size:13px}.prize strong{font-size:15px}}
+@media(max-aspect-ratio:1/1) and (min-width:600px){.wrap dl div{padding-block:7px}.did{margin-top:10px}.frame img{max-height:18vh}.code code{line-height:1.45}.code{padding-block:8px}.face.s{display:none}}
+@media(max-height:840px) and (max-aspect-ratio:1/1){.code i:nth-child(n+7){display:none}}@media(max-height:680px){.code i:nth-child(n+5){display:none}}@media all{.codes.one i{display:block!important}}
+@media(max-height:680px),(max-height:780px) and (max-width:600px){.t .cal{display:none}.lull .end{padding:8px 16px}.lull .mid{height:42px}.lull strong{font-size:21px}.vows{gap:7px}.vows button{padding:5px 16px;border-radius:16px}.vows strong{font-size:16px}.vows small{font-size:13px}.podium{gap:6px}.podium button{min-height:44px;padding:4px 16px;border-radius:14px}.podium b{font-size:16px}.wins strong{margin-bottom:6px}.after{margin-top:8px}.after .lang{gap:4px}}
 #stage{height:100%}
 #deck .top{justify-content:flex-start}#seg{flex:1;display:flex;gap:4px;margin-right:8px}#seg i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}#seg u{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}#seg .done u{transform:none}
-#nav{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:8px}
-#nav button{height:48px;min-width:84px;padding:0 20px;border-radius:12px;background:var(--soft);font-weight:500}#next{background:var(--ink)!important;color:var(--bg);min-width:112px!important}#nav button:disabled{opacity:.45;cursor:default}
+#nav{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+#nav button{display:flex;align-items:center;justify-content:center;gap:4px;height:48px;line-height:1;border-radius:99px;font-weight:600;transition:background .25s,color .25s,transform .2s,opacity .25s}#nav button:active{transform:scale(.96)}#nav button::before,#nav button::after{flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--chev) center/20px no-repeat;mask:var(--chev) center/20px no-repeat}
+#nav{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 4.5 13 10l-5.5 5.5'/%3E%3C/svg%3E")}#nav #prev{width:48px;padding:0;gap:0;font-size:0;background:var(--card);box-shadow:var(--lift)}#prev::before{content:"";transform:translateX(.25px) scaleX(-1)}#next{min-width:124px;padding:0 24px;background:var(--g3);color:var(--on)}#next::after{content:"";margin-right:-6px}#next.quiet{background:var(--card);color:var(--sub);box-shadow:var(--lift)}#nav button:disabled{opacity:0;pointer-events:none}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}#bg i{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax;border-radius:50%;opacity:var(--glow);background:radial-gradient(closest-side,var(--g2),transparent);transform:translate(46vw,-52vh)}#bg i+i{background:radial-gradient(closest-side,var(--g1),transparent);transform:translate(-52vw,58vh)}
+#bg.p1 i{transform:translate(50vw,46vh)}#bg.p1 i+i{transform:translate(-50vw,-54vh)}#bg.p2 i{transform:translate(-46vw,56vh)}#bg.p2 i+i{transform:translate(52vw,-50vh)}#bg.p3 i{transform:translate(-50vw,-50vh)}#bg.p3 i+i{transform:translate(48vw,56vh)}#bg.lit i{opacity:calc(var(--glow)*2)}
+.hit small{display:block;margin:0 0 4px;font-size:17px;font-weight:500;line-height:1.5;letter-spacing:-.01em;color:var(--sub)}.hit strong,.hit em{display:inline-block;font-style:normal;font-size:clamp(40px,11.4vw,74px);line-height:1.1;letter-spacing:-.05em;overflow-wrap:anywhere;transform-origin:left bottom}.hit strong{font-weight:750;color:var(--g3);margin-right:.12em}.hit em,.hit em span{font-weight:300;font-variant-numeric:tabular-nums}
 :root[data-motion=on]{
  .t>*,.g>*,#home .t>*{animation:in .6s cubic-bezier(.2,.7,.2,1) backwards}.t>:nth-child(2){animation-delay:.08s}.t>:nth-child(3){animation-delay:.16s}.t>:nth-child(n+4){animation-delay:.24s}.g>*{animation-delay:.24s}
  .cal b{animation:fade .5s calc(.3s + var(--i)*14ms) backwards}
  .bars u{animation:up .8s calc(.35s + var(--i)*35ms) cubic-bezier(.2,.8,.2,1) backwards}.bars em{animation:fade .4s calc(.8s + var(--i)*35ms) backwards}
  .split i,.lang u{animation:side .8s calc(.4s + var(--i)*70ms) cubic-bezier(.2,.8,.2,1) backwards}
- .hush i{animation:side 1.2s .4s cubic-bezier(.4,0,.2,1) backwards}.hush .back{animation:fade .4s 1.5s backwards}.month .on{animation:pop .5s 1s cubic-bezier(.2,1.5,.4,1) backwards}
+ .lull .mid::before{animation:up 1s .6s cubic-bezier(.4,0,.2,1) backwards}.lull .mid span{animation:fade .5s 1s backwards}.lull .back{animation:in .6s 1.4s cubic-bezier(.2,.7,.2,1) backwards}.vows button{animation:in .5s calc(.3s + var(--i)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
  .opts button{animation:in .5s calc(.35s + var(--k,0)*90ms) cubic-bezier(.2,.7,.2,1) backwards}.opts button:nth-child(2){--k:1}.opts button:nth-child(3){--k:2}.opts button:nth-child(4){--k:3}
+ #card{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}
+ #bg i{transition:transform 1.6s cubic-bezier(.3,0,.2,1),opacity .9s}.wins .on strong{animation:slam .7s cubic-bezier(.2,1.5,.4,1) backwards}.wins .on .name,.wins .on p{animation:in .5s cubic-bezier(.2,.7,.2,1) backwards}.hit strong{animation:slam .7s cubic-bezier(.2,1.5,.4,1) backwards}.hit em{animation:in .6s .25s cubic-bezier(.2,.7,.2,1) backwards}
  .code i{animation:fade .35s calc(.4s + var(--i)*90ms) backwards}.list>div,.r{animation:in .5s calc(.3s + var(--i)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
  .name{animation-duration:.9s!important}
 }
-@keyframes pop{from{transform:scale(0)}}@keyframes in{from{opacity:0;transform:translateY(28px)}}@keyframes fade{from{opacity:0}}@keyframes up{from{transform:scaleY(0)}}@keyframes side{from{transform:scaleX(0)}}
+@keyframes slam{from{opacity:0;transform:scale(.5)}}@keyframes pop{from{transform:scale(0)}}@keyframes in{from{opacity:0;transform:translateY(28px)}}@keyframes fade{from{opacity:0}}@keyframes up{from{transform:scaleY(0)}}@keyframes side{from{transform:scaleX(0)}}
 </style>
 <script>
 // 다국어: 언어를 더하려면 I18N에 같은 키로 한 벌을 추가하면 됩니다. 빠진 키는 영어로 보여줍니다
@@ -109,18 +121,19 @@ ko:{
   howWhy:[p=>`그리고 한 번 몰아칠 때 전체의 ${p}%를 남겼습니다.`,(n,cut)=>`커밋한 날은 ${cut?'최근 기록만 봐도 ':''}${n}일입니다.`,n=>`새 저장소도 ${n}개나 열었습니다.`,n=>`${n}일 동안 자기 속도로 걸었습니다.`],
   noMsg:'(메시지 없음)',
   award:{undo:['올해의 변심상',t=>`${t} 만에 되돌린 PR`],rep:['올해의 한 우물상',n=>`같은 메시지로 ${n}번 커밋`],fast:['올해의 초고속상',t=>`연 지 ${t} 만에 합친 PR`],late:['올해의 불침번상',t=>`새벽 ${t}의 커밋`],long:['올해의 장문상',n=>`한 줄에 ${n}자`]},
-  quizNo:n=>`퀴즈 ${n}`,guess:'맞혀 보세요',tap:'정답이라고 생각하는 답을 눌러 주세요.',skip:'건너뛰기',right:'정답입니다.',wrong:'아쉽습니다.',
+  quizNo:n=>`퀴즈 ${n}`,guess:'맞혀 보세요',tap:'정답이라고 생각하는 답을 눌러 주세요.',skip:'건너뛰기',right:'정답입니다.',wordN:'번',did:(c,d,p)=>[['커밋',c,'번'],['작업한 날',d,'일'],['PR',p,'개']],didN:n=>`커밋 ${n}번`,didCut:n=>`최근 커밋 ${n}개 기준`,wrong:'아쉽습니다.',
   calLabel:y=>`${y}년 날짜별 커밋`,cover:'GitHub 리캡',whose:(id,y)=>`${id}의<br>${y}년`,whoseLine:(id,y)=>`${id}의 ${y}년`,coverText:'숫자보다 습관과 장면을 모았습니다.',calCut:n=>`최근 커밋 ${n}개만 표시`,calHint:'진할수록 커밋이 많은 날',
   dayQ:'가장 자주 커밋한<br>요일은?',dayA:(p,d,cut)=>`${cut?`최근 커밋 ${cut}개 중 `:''}${p}%가 ${d}에 나왔습니다.`,
-  gapH:'가장 오래 조용했던 시간',gapUnit:'일',gap:(a,b,r)=>`${a} 이후 공개 커밋이 멈췄다가, ${b}에 ${r} 저장소에서 다시 시작됐습니다.`,gapLast:'쉬기 전 마지막 커밋',gapFirst:'돌아온 첫 커밋',
-  mainH:'올해의 대표 저장소',mainText:d=>`올해 ${d}일을 여기서 보냈습니다.`,shotOf:n=>`${n} 화면`,codeH:'올해 처음, 그리고 마지막으로 쓴 코드',codeBig:'여기에서<br>여기까지',codeText:n=>`두 코드 사이에는 ${n}일이 있습니다.`,codeOne:'올해 남긴 코드',codeBigOne:'직접 쓴<br>한 조각입니다',codeTextOne:d=>`${d}에 커밋한 코드입니다.`,role:{star:'올해의 주인공',long:'가장 오래 함께한 곳',burst:'짧고 굵게 몰아친 곳',late:'연말을 함께한 곳',visit:'틈틈이 들른 곳'},roleMonth:m=>`${m}월을 함께한 곳`,
+  gapH:'가장 오래 조용했던 시간',gapUnit:'일',gap:(a,b,r)=>`${a} 이후 공개 커밋이 멈췄다가, ${b}에 ${r} 저장소에서 다시 시작됐습니다.`,gapLast:'쉬기 전 마지막 커밋',gapFirst:'돌아온 첫 커밋',gapMid:'공개 커밋 없음',
+  mainH:'올해의 대표 저장소',mainText:d=>`올해 ${d}일을 여기서 보냈습니다.`,shotOf:n=>`${n} 화면`,codeH:'한 해를 열고 닫은 코드',codeBig:'올해 첫 코드,<br>마지막 코드',codeText:(a,b)=>`${a}에 커밋한 코드로 한 해를 열었고, 가장 최근 코드는 ${b}에 커밋했습니다.`,codeFirst:'올해 첫 코드',codeLast:'올해 마지막 코드',codeOne:'올해 남긴 코드',codeBigOne:d=>`${d}에<br>쓴 코드`,codeTextOne:'이날 커밋한 코드의 앞부분입니다.',role:{star:'올해의 주인공',long:'가장 오래 함께한 곳',burst:'짧고 굵게 몰아친 곳',late:'연말을 함께한 곳',visit:'틈틈이 들른 곳'},roleMonth:m=>`${m}월을 함께한 곳`,
   dayH:'올해의 하루를 다시 봅니다',dayText:(d,t,len,r,n)=>`${d} ${t}부터 ${len} 동안, ${r}에 커밋 ${n}개를 쏟아냈습니다.`,rest:t=>`${t} 쉼`,
-  wordQ:'커밋 메시지를<br>가장 많이 연 단어는?',wordA:(n,w,cut)=>`${cut?`최근 커밋 ${cut}개 중 `:''}${n}개가 “${w}” 하고 말문을 열었습니다.`,
+  topQ:'올해 가장 많이 커밋한<br>저장소는?',topA:(n,w,all,cut)=>`${cut?'최근 ':''}커밋 ${all}개 중 ${n}개가 ${w}에 쌓였습니다.`,
   growH:'연초의 나, 연말의 나',grow:{better:'메시지가<br>꼼꼼해졌습니다',more:'할 말이<br>많아졌습니다',less:'말수가<br>줄었습니다',same:'한결같은<br>한 해였습니다'},growText:n=>`올해 처음과 마지막 커밋 ${n}개씩을 비교했습니다.`,early:'연초',lateYear:'연말',growStat:(l,n,f)=>`평균 ${l}자, 형식을 갖춘 메시지 ${n}개 중 ${f}개`,
-  prizeH:(id,y)=>`${y} ${id} 시상식`,prize:'수상자는 모두<br>본인입니다',
+  prizeH:(id,y)=>`${y} ${id} 시상식`,chars:'자',
   typeWait:'언제, 어떻게 커밋했는지 살펴봤습니다',typeIs:'당신의 유형은',
-  nextH:y=>`${y}년 첫 커밋 예측`,nextDay:(d,w,h)=>`1월 ${d}일<br>${w} ${h?`${h<6?'새벽':h<12?'아침':h<18?'오후':'밤'} ${h%12||12}시`:'자정'}`,nextText:'올해 가장 자주 커밋한 요일과 시간으로 찍어 봤습니다. 재미로 보는 예측입니다.',
-  row:{main:'대표 저장소',dow:'나의 요일',hot:'가장 뜨거웠던 날',gap:'가장 긴 휴식',word:'커밋을 여는 말',award:'대표 수상',commits:'공개 커밋',repos:'새 저장소'},count:n=>n+'개',nDays:n=>n+'일',
+  viewLoad:id=>`${id}의 기록으로 이미지를 만드는 중입니다.`,viewFull:'전체 리캡 보기',viewMine:'내 리캡 만들기',send:'공유',vowH:y=>`${y}년의 다짐`,vowQ:'내년엔<br>뭘 바꿔 볼까요?',vowText:'올해 기록에서 뽑았습니다. 하나만 골라 주세요.',vowDone:'마지막 카드와 공유 이미지에 함께 담았습니다.',
+  vow:{gap:n=>[`${n}일보다 짧게 쉬기`,`올해 가장 긴 휴식은 ${n}일이었습니다.`],late:h=>['새벽에는 잠자기',`올해는 새벽 ${h}에도 커밋했습니다.`],rep:n=>['커밋 메시지 다르게 쓰기',`올해 같은 메시지로 ${n} 커밋했습니다.`],undo:a=>['합치기 전에 한 번 더 보기',`올해 ${a} 만에 되돌린 PR이 있습니다.`],main:(m,n)=>[`${m} 계속 키우기`,`올해 커밋 ${n}개가 쌓였습니다.`],repo:n=>['새 저장소 하나 완성하기',`올해 저장소 ${n}개를 새로 만들었습니다.`]},
+  row:{main:'대표 저장소',dow:'나의 요일',hot:'가장 뜨거웠던 날',gap:'가장 긴 휴식',word:'커밋을 여는 말',award:'대표 수상',vow:'내년 다짐',commits:'공개 커밋',repos:'새 저장소'},count:n=>n+'개',nDays:n=>n+'일',
   share:'공유하기',basis:(c,p,r,d)=>`공개 커밋 ${c}개, 공개 PR ${p}개, 새 저장소 ${r}개를 바탕으로 했습니다. 기본 브랜치에서 검색된 기록만, ${d}까지, 한국 시간 기준입니다.`,basisCut:n=>` 세부 내용은 최근 커밋 ${n}개에서 뽑았습니다.`,partial:' GitHub 검색이 일부만 응답해 빠진 기록이 있을 수 있습니다.',
   shotAlt:'공유 이미지 미리보기',shapeLabel:'이미지 모양',tall:'세로',wide:'가로',save:'이미지 저장',copy:'문구 복사',shareText:(id,y,n)=>`${id}의 ${y}년 GitHub 유형은 “${n}”`,
   saved:'이미지를 저장했습니다.',byHand:'미리보기 이미지를 길게 누르거나 오른쪽 클릭해 저장해 주세요.',cantSave:'이 화면에서는 바로 저장할 수 없습니다.',saveNo:'저장을 취소했습니다.',saveWait:'저장 확인 창이 이미 열려 있습니다. 잠시 뒤에 다시 눌러 주세요.',saveFail:'저장하지 못했습니다.',
@@ -141,18 +154,19 @@ en:{
   howWhy:[p=>`One single burst made up ${p}% of them all.`,(n,cut)=>`You committed on ${I18N.en.unit(n,'day')}${cut?', counting recent ones alone':''}.`,n=>`You also opened ${n} new repositories.`,n=>`You went at your own pace over ${I18N.en.unit(n,'day')}.`],
   noMsg:'(no message)',
   award:{undo:['Change of Heart Award',t=>`PR reverted after ${t}`],rep:['Broken Record Award',n=>`Same message, ${n} commits`],fast:['Speed Merge Award',t=>`PR merged in ${t}`],late:['Night Watch Award',t=>`A commit at ${t}`],long:['Novelist Award',n=>`${n} characters in one line`]},
-  quizNo:n=>`Quiz ${n}`,guess:'Take a guess',tap:'Tap the answer you think is right.',skip:'Skip',right:'Correct.',wrong:'Not quite.',
+  quizNo:n=>`Quiz ${n}`,guess:'Take a guess',tap:'Tap the answer you think is right.',skip:'Skip',right:'Correct.',wordN:' times',did:(c,d,p)=>[['Commits',c,''],['Active days',d,''],['PRs',p,'']],didN:n=>`${n} ${n==='1'?'commit':'commits'}`,didCut:n=>`Based on your latest ${n} commits`,wrong:'Not quite.',
   calLabel:y=>`Commits by day in ${y}`,cover:'GitHub recap',whose:(id,y)=>`${id}’s<br>${y}`,whoseLine:(id,y)=>`${id}’s ${y}`,coverText:'Fewer numbers, more habits and moments.',calCut:n=>`Latest ${n} commits only`,calHint:'Darker means more commits',
   dayQ:'Which day did you<br>commit most?',dayA:(p,d,cut)=>`${p}% of ${cut?`your latest ${cut}`:'them'} were on ${d}s.`,
-  gapH:'Your longest quiet spell',gapUnit:' days',gap:(a,b,r)=>`Public commits stopped after ${a}, then picked up again on ${b} in ${r}.`,gapLast:'Last commit before the break',gapFirst:'First commit back',
-  mainH:'Your repository of the year',mainText:d=>`You spent ${I18N.en.unit(d,'day')} here this year.`,shotOf:n=>`Screenshot of ${n}`,codeH:'Your first and last code of the year',codeBig:'From here<br>to here',codeText:n=>`${I18N.en.unit(n,'day')} between the two.`,codeOne:'Code you left this year',codeBigOne:'A piece of<br>your own',codeTextOne:d=>`Committed on ${d}.`,role:{star:'The main character',long:'The longest companion',burst:'The short, intense one',late:'The year-end company',visit:'The one you kept revisiting'},roleMonth:m=>`Your ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} companion`,
+  gapH:'Your longest quiet spell',gapUnit:' days',gap:(a,b,r)=>`Public commits stopped after ${a}, then picked up again on ${b} in ${r}.`,gapLast:'Last commit before the break',gapFirst:'First commit back',gapMid:'No public commits',
+  mainH:'Your repository of the year',mainText:d=>`You spent ${I18N.en.unit(d,'day')} here this year.`,shotOf:n=>`Screenshot of ${n}`,codeH:'The code that opened and closed your year',codeBig:'Your first code,<br>your last code',codeText:(a,b)=>`You opened the year with code committed on ${a}. Your most recent code is from ${b}.`,codeFirst:'First code',codeLast:'Last code',codeOne:'Code you left this year',codeBigOne:d=>`Your code<br>from ${d}`,codeTextOne:'The opening lines of what you committed that day.',role:{star:'The main character',long:'The longest companion',burst:'The short, intense one',late:'The year-end company',visit:'The one you kept revisiting'},roleMonth:m=>`Your ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} companion`,
   dayH:'Replaying your day of the year',dayText:(d,t,len,r,n)=>`Starting ${d} at ${t}, you poured ${n} commits into ${r} over ${len}.`,rest:t=>`${t} off`,
-  wordQ:'Which word opened<br>most commit messages?',wordA:(n,w,cut)=>`${n} of your ${cut?`latest ${cut} commits`:'commits'} started with “${w}”.`,
+  topQ:'Which repository got<br>the most commits?',topA:(n,w,all,cut)=>`${n} of your ${cut?'latest ':''}${all} commits went to ${w}.`,
   growH:'Early you, late you',grow:{better:'Your messages<br>got neater',more:'You had<br>more to say',less:'You used<br>fewer words',same:'Steady<br>all year'},growText:n=>`Comparing your first and last ${n} commits of the year.`,early:'Early in the year',lateYear:'Late in the year',growStat:(l,n,f)=>`${l} characters on average, ${f} of ${n} in conventional format`,
-  prizeH:(id,y)=>`The ${y} ${id} Awards`,prize:'Every winner<br>is you',
+  prizeH:(id,y)=>`The ${y} ${id} Awards`,chars:' chars',
   typeWait:'We looked at when and how you commit',typeIs:'Your type is',
-  nextH:y=>`Your first commit of ${y}`,nextDay:(d,w,h)=>`${w}, Jan ${d}<br>${h?`${h%12||12} ${h<12?'AM':'PM'}`:'midnight'}`,nextText:'A guess from the day and hour you committed most this year. Just for fun.',
-  row:{main:'Main repository',dow:'Top day',hot:'Busiest day',gap:'Longest break',word:'Favorite opener',award:'Top award',commits:'Public commits',repos:'New repositories'},count:n=>n,nDays:n=>I18N.en.unit(n,'day'),
+  viewLoad:id=>`Drawing the image from ${id}’s record.`,viewFull:'See the full recap',viewMine:'Make my own',send:'Share',vowH:y=>`Your ${y} resolution`,vowQ:'What will you<br>change next year?',vowText:'Drawn from this year\'s record. Pick one.',vowDone:'Added to your last card and share image.',
+  vow:{gap:n=>[`Rest less than ${n} days`,`Your longest break was ${n} days.`],late:h=>['Sleep at night',`You were still committing at ${h}.`],rep:n=>['Write fresh commit messages',`You used the same message ${n}.`],undo:a=>['Look twice before merging',`You reverted a PR after ${a}.`],main:(m,n)=>[`Keep growing ${m}`,`It got ${n} commits this year.`],repo:n=>['Finish one new repository',`You started ${n} this year.`]},
+  row:{main:'Main repository',dow:'Top day',hot:'Busiest day',gap:'Longest break',word:'Favorite opener',award:'Top award',vow:'Next year',commits:'Public commits',repos:'New repositories'},count:n=>n,nDays:n=>I18N.en.unit(n,'day'),
   share:'Share',basis:(c,p,r,d)=>`Public commits: ${c}, PRs: ${p}, new repositories: ${r}. Default branches only, from GitHub search through ${d}, Korea time.`,basisCut:n=>` Details come from the latest ${n} commits.`,partial:' GitHub search returned partial results, so some activity may be missing.',
   shotAlt:'Preview of the share image',shapeLabel:'Image shape',tall:'Tall',wide:'Wide',save:'Save image',copy:'Copy text',shareText:(id,y,n)=>`${id}’s ${y} GitHub type: “${n}”`,
   saved:'Image saved.',byHand:'Press and hold or right-click the preview to save it.',cantSave:'This view can’t save files directly.',saveNo:'Save canceled.',saveWait:'A save prompt is already open. Try again in a moment.',saveFail:'Couldn’t save the image.',
@@ -175,6 +189,7 @@ set();q.addEventListener('change',set);addEventListener('lang',set);new Mutation
 const set=()=>{const m=own||(q.matches?'off':'on');R.dataset.motion=m;if($('motion')){$('motion').textContent=t(m==='on'?'motionOff':'motionOn');$('still').hidden=!!own||m==='on'}},flip=()=>{own=R.dataset.motion==='on'?'off':'on';try{localStorage.setItem('recap-motion',own)}catch{}set()};
 set();q.addEventListener('change',set);addEventListener('lang',set);addEventListener('DOMContentLoaded',()=>{set();$('motion').addEventListener('click',flip);$('wake').addEventListener('click',flip)})}
 </script></head><body>
+<div id="bg" aria-hidden="true"><i></i><i></i></div>
 <div id="home"><div class="top"><button id="motion">애니메이션 끄기</button><button class="mode">다크 모드</button><button class="loc">EN</button></div><div class="wrap">
 <div class="t"><h1 data-i18n="hello">올해 GitHub,<br>어떻게 보냈나요?</h1><div><label for="gid" data-i18n="idLabel">GitHub 아이디</label>
 <form id="form"><input id="gid" name="github" placeholder="octocat" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"><button id="go" data-i18n="go">리캡 보기</button></form>
@@ -183,9 +198,10 @@ set();q.addEventListener('change',set);addEventListener('lang',set);addEventList
 <div id="deck" hidden><div id="stage" aria-live="polite"></div>
 <div class="top"><div id="seg" aria-hidden="true"></div><button class="mode">다크 모드</button><button class="loc">EN</button><button id="play">멈춤</button><button id="exit" data-i18n="close">닫기</button></div>
 <div id="nav"><button id="prev" data-i18n="prev">이전</button><button id="next">다음</button></div></div>
+<main id="view" hidden><img id="card" alt="" hidden><p id="vmsg" role="status"></p><div><button type="button" id="full" data-i18n="viewFull" hidden>전체 리캡 보기</button><button type="button" id="mine" data-i18n="viewMine">내 리캡 만들기</button></div></main>
 <dialog id="sheet" aria-label="공유하기" data-i18n-label="share"><div class="sh"><div class="shot"><img id="shot" alt="공유 이미지 미리보기" data-i18n-label="shotAlt"></div>
 <div class="do"><h2 data-i18n="share">공유하기</h2><div id="shape" role="group" aria-label="이미지 모양" data-i18n-label="shapeLabel"><button type="button" data-s="tall" aria-pressed="true" data-i18n="tall">세로</button><button type="button" data-s="wide" aria-pressed="false" data-i18n="wide">가로</button></div>
-<button type="button" id="save" data-i18n="save">이미지 저장</button><button type="button" id="send" data-i18n="share">공유하기</button><button type="button" id="text" data-i18n="copy">문구 복사</button><p id="told" role="status"></p><button type="button" id="done" data-i18n="close">닫기</button></div></div></dialog>
+<button type="button" class="act" id="save" data-i18n="save">이미지 저장</button><div class="duo"><button type="button" class="act" id="send" data-i18n="send">공유</button><button type="button" class="act" id="text" data-i18n="copy">문구 복사</button></div><p id="told" role="status"></p><button type="button" class="act" id="done" data-i18n="close">닫기</button></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -330,7 +346,7 @@ function story(d,s){
   const L=tally(C,c=>c[1]).slice(0,4).map(([name,n])=>{const X=C.filter(c=>c[1]===name),v=Array(12).fill(0);X.forEach(c=>v[kst(c[0]).getUTCMonth()]++);return{name,n,v,days:new Set(X.map(c=>day(c[0]))).size,span:day(X[X.length-1][0])-day(X[0][0]),end:X[X.length-1][0],full:d.info?.[name]?.[0],desc:d.info?.[name]?.[1]||'',lang:d.repos.find(x=>x[0]===name)?.[1]||''}});
   if(L.length>=2){const rest=L.slice(1),give=(k,f)=>{const x=rest.filter(x=>!x.role).sort((a,b)=>f(b)-f(a))[0];if(x&&f(x)>0)x.role=k};L[0].role='star';give('long',x=>x.span>=60?x.span:0);give('burst',x=>x.n>=5&&x.days<=3?x.n/x.days:0);give('late',x=>x.span<60&&x.end>C[C.length-1][0]-45*86400?x.end:0);L.forEach(x=>{if(!x.role){const m=x.v.indexOf(Math.max(...x.v));x.v.filter(Boolean).length>2?x.role='visit':(x.role='month',x.m=m)}});o.main=L}
   // 시상식
-  const W=[],win=(k,a,x)=>{const [n,f]=t('award')[k];W.push([n,f(a),x])};
+  const W=[],win=(k,a,x)=>{const [n,f]=t('award')[k];W.push([n,f(a),x,a+(k==='rep'?t('wordN'):k==='long'?t('chars'):''),k])};
   if(s.undo)win('undo',durT(s.undo.s),tidy(s.undo.f[3]));
   if(s.rep)win('rep',s.rep.n,s.rep.msg);
   const M=d.prs.filter(p=>p[1]).map(p=>[p[1]-p[0],p[3]]).sort((a,b)=>a[0]-b[0]);
@@ -341,7 +357,6 @@ function story(d,s){
   if(W.length>=2)o.award=W.slice(0,4);
   if(C.length&&!s.cut){const h=tally(C,c=>day(c[0]))[0],X=C.filter(c=>day(c[0])===h[0]);o.hot=`${md(X[0][0])}, ${tally(X,c=>c[1])[0][0]}`}
   // 습관대로라면 내년 첫 커밋은 언제일까
-  if(o.dow){const h=Array(24).fill(0);C.forEach(c=>{if(wd(c[0])===o.dow.i)h[kst(c[0]).getUTCHours()]++});const hr=h.indexOf(Math.max(...h));let t=Date.UTC(d.year+1,0,1);while((new Date(t).getUTCDay()+6)%7!==o.dow.i)t+=864e5;o.next={d:new Date(t).getUTCDate(),dow:o.dow.i,hr}}
   return o;
 }
 // 코드에서 주석, 문자열, 예약어만 가볍게 구분합니다
@@ -350,39 +365,39 @@ function paint(line,file){
   let o='',p=0;for(const m of line.matchAll(re)){o+=esc(line.slice(p,m.index))+`<em class="${m[1]?'tc':m[2]?'ts':'tk'}">${esc(m[0])}</em>`;p=m.index+m[0].length}return o+esc(line.slice(p));
 }
 const x0=(R,i)=>i?R[i][0]-R[i-1][0]:0;
-const quiz=(q,opt,ans,say,rows)=>({h:`<section class="wrap"><div class="t"><h2 class="qz"><b></b>${t('guess')}</h2><div class="big name q">${q}</div><p class="say" aria-live="polite">${t('tap')}</p></div><div class="g"><div class="opts">${opt.map((o,i)=>`<button type="button" data-i="${i}"><b aria-hidden="true">${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="after" hidden>${rows}</div></div></section>`,quiz:{ans,say}});
+const quiz=(q,opt,ans,say,rows,hero)=>({h:`<section class="wrap"><div class="t"><h2 class="qz"><b></b>${t('guess')}</h2><div class="big name q">${q}</div><p class="say" aria-live="polite">${t('tap')}</p></div><div class="g"><div class="opts">${opt.map((o,i)=>`<button type="button" data-i="${i}"><b aria-hidden="true">${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="after" hidden>${rows}</div></div></section>`,quiz:{ans,say,q:q.replace('<br>',' '),hero}});
 const rowsOf=(L,top)=>{const m=Math.max(...L.map(x=>x[1]),1);return `<div class="lang">${L.map(([l,n],i)=>`<div class="${n===top?'peak':''}" style="--i:${i}"><span>${esc(l)}</span><u style="width:${n/m*100}%"></u><span>${n}</span></div>`).join('')}</div>`};
 function cards(d){
   const s=stats(d),o=story(d,s),id=esc(d.id),A=[],cal=`<div class="cal" role="img" aria-label="${t('calLabel',d.year)}">${calendar(d)}</div>`,few=s.cut&&num(d.commits.length),yr=t('months'),dn=k=>t('weekday',k);
   const face=d.avatar?`<img class="face" src="${esc(d.avatar)}" alt="" width="104" height="104">`:'';
   A.push(card(`${face}<h2>${t('cover')}</h2><div class="big name" style="overflow-wrap:anywhere">${t('whose',id,d.year)}</div><p>${t('coverText')}</p>`,`<div>${cal}<div class="cap"><span>${yr[0]}</span><span>${s.cut?t('calCut',few):t('calHint')}</span><span>${yr[1]}</span></div></div>`));
   if(o.dow){const {v,i,opt}=o.dow,p=Math.round(v[i]/d.commits.length*100);
-    A.push(quiz(t('dayQ'),opt.map(dn),opt.indexOf(i),t('dayA',p,dn(i),few),rowsOf(v.map((n,k)=>[dn(k),n]),v[i])));}
-  if(o.gap){const g=o.gap,z=Date.UTC(d.year,0,1)/864e5,Y=365,l=(day(g.a[0])-z)/Y*100,w=g.n/Y*100;
-    A.push(card(`<h2>${t('gapH')}</h2>${big(g.n,t('gapUnit'))}<p>${t('gap',md(g.a[0]),md(g.b[0]),esc(g.b[1]))}</p>`,`<div><div class="hush"><i style="left:${l}%;width:${w}%"></i><b style="left:${l}%"></b><b style="left:${l+w}%" class="back"></b></div><div class="cap"><span>${yr[0]}</span><span>${yr[1]}</span></div><div class="list pair" style="margin-top:20px"><div style="--i:3"><small>${t('gapLast')}</small>${esc(g.a[2])}</div><div style="--i:6"><small>${t('gapFirst')}</small>${esc(g.b[2])}</div></div></div>`));}
-  if(o.main){const m=o.main[0],R=t('role'),sh=d.shot,out=(x,c,h)=>x.full&&/^[\w.-]+\/[\w.-]+$/.test(x.full)?`<a class="${c}" href="https://github.com/${x.full}" target="_blank" rel="noopener">${h}</a>`:`<div class="${c}">${h}</div>`;
+    A.push(quiz(t('dayQ'),opt.map(dn),opt.indexOf(i),t('dayA',p,dn(i),few),rowsOf(v.map((n,k)=>[dn(k),n]),v[i]),[dn(i),p,'%']));}
+  if(o.gap){const g=o.gap;
+    A.push(card(`<h2>${t('gapH')}</h2>${big(g.n,t('gapUnit'))}<p>${t('gap',md(g.a[0]),md(g.b[0]),esc(g.b[1]))}</p>`,`<div class="lull">${[[g.a,'gapLast'],[g.b,'gapFirst']].map(([c,k],i)=>`${i?`<div class="mid"><span>${t('gapMid')}</span></div>`:''}<div class="end ${i?'back':''}"><small>${t(k)}</small><strong>${md(c[0])}</strong><p>${esc(c[2]||t('noMsg'))}</p></div>`).join('')}</div>`));}
+  if(o.main?.length>=3&&o.main[0].n>o.main[1].n){const L=o.main,m=L[0],opt=L.map(x=>x.name).sort((a,b)=>a.toLowerCase()<b.toLowerCase()?-1:1); // 다음 카드가 정답 저장소를 자세히 보여줍니다
+    A.push(quiz(t('topQ'),opt.map(esc),opt.indexOf(m.name),t('topA',num(m.n),esc(m.name),num(d.commits.length),s.cut),rowsOf(L.map(x=>[x.name,x.n]),m.n),[esc(m.name),m.n,t('wordN')]));}
+  if(o.main){const m=o.main[0],R=t('role'),prs=d.prs.length>=d.prTotal?d.prs.filter(p=>p[2]===m.name).length:0,sh=d.shot,out=(x,c,h)=>x.full&&/^[\w.-]+\/[\w.-]+$/.test(x.full)?`<a class="${c}" href="https://github.com/${x.full}" target="_blank" rel="noopener">${h}</a>`:`<div class="${c}">${h}</div>`;
     const view=sh?.src?`<img src="${esc(sh.src)}" alt="${t('shotOf',esc(m.name))}">`:`<span class="doc"><strong>${esc(sh?.h||m.name)}</strong><span>${esc(sh?.p||m.desc||t('mainText',num(m.days)))}</span></span>`;
-    A.push(card(`<h2>${t('mainH')}</h2><div class="big name repo">${esc(m.name)}</div><p class="desc">${m.desc?esc(m.desc):t('mainText',num(m.days))}</p>${m.lang?`<p class="lng">${esc(m.lang)}</p>`:''}`,`<div class="repos">${sh?out(m,'frame',view):''}${o.main.slice(sh?1:0).map(x=>out(x,'r',`<strong>${esc(x.name)}</strong><small>${x.role==='month'?t('roleMonth',x.m+1):R[x.role]}</small>`)).join('')}</div>`,{hold:10000}));}
+    A.push(card(`<h2>${t('mainH')}</h2><div class="big name repo">${esc(m.name)}</div><p class="desc">${m.desc?esc(m.desc):t('mainText',num(m.days))}</p>${m.lang?`<p class="lng">${esc(m.lang)}</p>`:''}<div class="did">${t('did',m.n,m.days,prs).filter(x=>x[1]).map(([k,n,u])=>`<div><small>${k}</small><strong>${num(n)}</strong>${u}</div>`).join('')}</div>${few?`<p class="lng">${t('didCut',few)}</p>`:''}`,`<div class="repos">${sh?out(m,'frame',view):''}${o.main.slice(sh?1:0).map(x=>out(x,'r',`<strong>${esc(x.name)}</strong><small>${x.role==='month'?t('roleMonth',x.m+1):R[x.role]}</small><b>${t('didN',num(x.n))}</b>`)).join('')}</div>`,{hold:10000}));}
   if(o.scene){const r=s.run,L=o.scene.L;
     A.push(card(`<h2>${t('dayH')}</h2><div class="big" id="clock" data-a="${r.a}" data-b="${r.b}">${hm(r.b)}</div><p>${t('dayText',md(r.a),hm(r.a),durT(Math.round((r.b-r.a)/3600)*3600),esc(r.top),num(r.n))}</p>`,`<div class="line">${L.map(x=>`${x.rest?`<div class="rest" data-t="${x.t-1}">${t('rest',durT(Math.round(x.rest/60)*60))}</div>`:''}<div data-t="${x.t}"><time>${hm(x.t)}</time><span>${esc(x.m)}</span></div>`).join('')}</div>`,{scene:1,hold:13500}));}
-  if(o.word){const w=o.word;
-    A.push(quiz(t('wordQ'),w.opt.map(esc),w.opt.indexOf(w.top),t('wordA',w.n,esc(w.top),few),rowsOf(w.all,w.n)));}
   const K=(d.code||[]).filter(Boolean),same=K.length===2&&K[0].sha===K[1].sha;
   if(K.length){const two=K.length===2&&!same,L=two?K:[K[K.length-1]];
-    A.push(card(`<h2>${t(two?'codeH':'codeOne')}</h2><div class="big name">${t(two?'codeBig':'codeBigOne')}</div><p>${two?t('codeText',Math.max(1,day(L[1].t)-day(L[0].t))):t('codeTextOne',md(L[0].t))}</p>`,`<div class="codes ${two?'':'one'}">${L.map((c,i)=>`<a class="code" href="https://github.com/${esc(c.full)}/commit/${esc(c.sha)}" target="_blank" rel="noopener"><span class="cut"><b>${md(c.t)}</b> ${esc(c.repo)}/${esc(c.file)}</span><code>${c.lines.map((x,k)=>`<i style="--i:${i*10+k}"><s>${c.start+k}</s>${paint(x,c.file)||' '}</i>`).join('')}</code></a>`).join('')}</div>`,{hold:10000}));}
+    A.push(card(`<h2>${t(two?'codeH':'codeOne')}</h2><div class="big name">${two?t('codeBig'):t('codeBigOne',md(L[0].t))}</div><p>${two?t('codeText',md(L[0].t),md(L[1].t)):t('codeTextOne')}</p>`,`<div class="codes ${two?'':'one'}">${L.map((c,i)=>`<a class="code" href="https://github.com/${esc(c.full)}/commit/${esc(c.sha)}" target="_blank" rel="noopener"><span class="cut"><b>${two?t(i?'codeLast':'codeFirst'):md(c.t)}</b> ${two?md(c.t)+', ':''}${esc(c.repo)}/${esc(c.file)}</span><code>${c.lines.map((x,k)=>`<i style="--i:${i*10+k}"><s>${c.start+k}</s>${paint(x,c.file)||' '}</i>`).join('')}</code></a>`).join('')}</div>`,{hold:10000}));}
   else if(o.grow){const {a,b}=o.grow,better=b.fmt/b.n-a.fmt/a.n>=.3,side=(w,x,i)=>`<div style="--i:${i}"><small>${w}, ${md(x.m[0])}</small><q>${esc(x.m[2])}</q><small class="num">${t('growStat',x.len,x.n,x.fmt)}</small></div>`;
     A.push(card(`<h2>${t('growH')}</h2><div class="big name">${t('grow')[better?'better':b.len>a.len*1.3?'more':b.len<a.len*.75?'less':'same']}</div><p>${t('growText',a.n)}</p>`,`<div class="list pair then">${side(t('early'),a,0)}${side(t('lateYear'),b,5)}</div>`));}
-  if(o.award)A.push(card(`<h2>${t('prizeH',id,d.year)}</h2><div class="big name">${t('prize')}</div>`,`<div class="list pair prize">${o.award.map(([n,w,x],i)=>`<div style="--i:${i*7}"><small>${n}</small><strong>${w}</strong><small class="cut">${esc(x)}</small></div>`).join('')}</div>`,{hold:10000}));
+  if(o.award)A.push(card(`<h2>${t('prizeH',id,d.year)}</h2><div class="wins">${o.award.map(([n,w,x,v],i)=>`<div class="${i?'':'on'}"><div class="big name">${n}</div><strong class="${v.length>8?'long':''}">${v}</strong><p>${w}</p><p class="cut">${esc(x)}</p></div>`).join('')}</div>`,`<div class="podium">${o.award.map(([n,,,v],i)=>`<button type="button" class="${i?'':'on'}" aria-pressed="${!i}"><span>${n}</span><b>${v}</b></button>`).join('')}</div>`,{prize:1,hold:2400*o.award.length+3000}));
   if(s.type){const {k,h}=s.type;
     A.push(card(`<h2>${t('typeWait')}</h2><div class="big name">${t('typeIs')}<span id="dots" aria-hidden="true">...</span></div>`,`<div class="types">${t('when').map(a=>t('how').map(b=>`<div>${a}<br>${b}</div>`).join('')).join('')}</div>`,{pick:k*4+h}));
     A.push(card(`<h2>${t('typeIs')}</h2><div class="big name"><span>${TYPE(k,h)[0]}</span><br>${TYPE(k,h)[1]}!!</div><p>${s.type.why}</p>`,`<div>${bars(s.hours,()=>'',1)}<div class="cap">${t('hours').map(x=>`<span>${x}</span>`).join('')}</div></div>`));}
-  if(o.next){const n=o.next;
-    A.push(card(`<h2>${t('nextH',d.year+1)}</h2><div class="big name">${t('nextDay',n.d,dn(n.dow),n.hr)}</div><p>${t('nextText')}</p>`,`<div class="month">${t('days').map(x=>`<small>${x}</small>`).join('')}${'<i></i>'.repeat((new Date(Date.UTC(d.year+1,0,1)).getUTCDay()+6)%7)}${Array.from({length:31},(_,i)=>`<span class="${i+1===n.d?'on':''}">${i+1}</span>`).join('')}</div>`));}
+  const V=t('vow'),got=k=>o.award?.find(x=>x[4]===k)?.[3],vows=[o.gap&&['gap',V.gap(o.gap.n)],...['late','rep','undo'].map(k=>got(k)&&[k,V[k](got(k))]),o.main&&['main',V.main(o.main[0].name,num(o.main[0].n))],d.repoTotal&&['repo',V.repo(num(d.repoTotal))]].filter(Boolean).slice(0,4),my=vows.find(x=>x[0]===vow);
+  if(vows.length>=2)A.push(card(`<h2>${t('vowH',d.year+1)}</h2><div class="big name" id="vow">${my?esc(my[1][0]):t('vowQ')}</div><p>${t(my?'vowDone':'vowText')}</p>`,`<div class="vows">${vows.map(([k,[a,b]],i)=>`<button type="button" data-v="${k}" aria-pressed="${k===vow}" style="--i:${i}"><strong>${esc(a)}</strong><small>${esc(b)}</small></button>`).join('')}</div>`,{vows:1}));
   const nm=s.type?TYPE(s.type.k,s.type.h):t('quiet'),st=[],row=t('row');
-  if(o.main)st.push([row.main,o.main[0].name]);if(o.dow)st.push([row.dow,dn(o.dow.i)]);if(o.hot)st.push([row.hot,o.hot]);if(o.gap)st.push([row.gap,t('nDays',o.gap.n)]);if(o.award)st.push([row.award,o.award[0][0]]);if(o.word)st.push([row.word,o.word.top]);st.splice(5);
+  if(o.main)st.push([row.main,o.main[0].name]);if(o.dow)st.push([row.dow,dn(o.dow.i)]);if(o.hot)st.push([row.hot,o.hot]);if(o.gap)st.push([row.gap,t('nDays',o.gap.n)]);if(o.award)st.push([row.award,o.award[0][0]]);if(o.word)st.push([row.word,o.word.top]);st.splice(my?4:5);if(my)st.push([row.vow,my[1][0]]);
   if(st.length<3)st.push([row.commits,t('count',num(d.total))],[row.repos,t('count',num(d.repoTotal))]);
   A.push(card(`${face.replace('face','face s')}<h2>${t('whoseLine',id,d.year)}</h2><div class="big name"><span>${nm[0]}</span><br>${nm[1]}</div>${cal}`,`<div><dl>${st.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><button type="button" id="share">${t('share')}</button><p class="note">${t('basis',num(d.total),num(d.prTotal),num(d.repoTotal),md(d.day))}${s.cut?t('basisCut',few):''}${d.partial?t('partial'):''}</p></div>`));
-  pack={id:d.id,year:d.year,name:nm,st,avatar:d.avatar,shot:d.shot?.src,cal:levels(d)};
+  pack={id:d.id,year:d.year,name:nm,st,avatar:d.avatar,cal:levels(d)};
   let qn=0;A.forEach(x=>{if(x.quiz)x.h=x.h.replace('<h2 class="qz"><b></b>',`<h2 class="qz"><b>${t('quizNo',++qn)}</b>`)});
   return A;
 }
@@ -403,6 +418,19 @@ function reveal(root,pick){ // 후보를 훑다가 점점 느려지며 하나에
     if(n++<N)spin=setTimeout(step,90+(n/N)**3*400);else{g.classList.add('end');spin=setTimeout(()=>show(at+1),1200)}};
   spin=setTimeout(step,900);
 }
+function promise(root){ // 고른 다짐은 마지막 카드와 공유 이미지에 들어갑니다
+  const B=[...root.querySelectorAll('.vows button')];
+  B.forEach(b=>b.addEventListener('click',()=>{vow=b.dataset.v;B.forEach(x=>x.setAttribute('aria-pressed',x===b));const h=root.querySelector('#vow');h.textContent=b.firstChild.textContent;h.nextElementSibling.textContent=t('vowDone');
+    if(!calm.matches)h.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)'});
+    $('next').textContent=t('next');$('next').classList.remove('quiet');$('bg').classList.add('lit');const C=cards(shown);A[at]=C[at];A[A.length-1]=C[C.length-1];tick()}));
+  if(!vow){$('next').textContent=t('skip');$('next').classList.add('quiet')}
+}
+function ceremony(root){ // 상을 하나씩 크게 발표합니다. 누르면 그 상을 다시 보여줍니다
+  const W=[...root.querySelectorAll('.wins>div')],B=[...root.querySelectorAll('.podium button')];
+  const pick=i=>[W,B].forEach(L=>L.forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i)e.classList.remove('wait');if(L===B)e.setAttribute('aria-pressed',k===i)}));
+  B.forEach((b,i)=>b.addEventListener('click',()=>{clearTimeout(spin);B.forEach(e=>e.classList.remove('wait'));pick(i)}));if(calm.matches)return;
+  B.forEach((b,i)=>b.classList.toggle('wait',i>0));let n=0;const step=()=>{if(++n<W.length){pick(n);spin=setTimeout(step,2400)}};spin=setTimeout(step,2700);
+}
 function play(root){ // 그날의 시계를 돌리며 커밋을 하나씩 꺼냅니다
   const c=root.querySelector('#clock'),L=[...root.querySelectorAll('.line [data-t]')];if(calm.matches)return;
   const a=+c.dataset.a,b=+c.dataset.b,n=L.length,t0=performance.now();L.forEach(e=>e.classList.add('off'));
@@ -412,11 +440,14 @@ function ask(root,q){
   const B=[...root.querySelectorAll('.opts button')];
   B.forEach((b,i)=>b.addEventListener('click',()=>{if(B[0].disabled)return;
     B.forEach((x,k)=>{x.disabled=true;x.classList.toggle('yes',k===q.ans);x.classList.toggle('no',k===i&&k!==q.ans);if(k===q.ans||k===i)x.firstChild.textContent=k===q.ans?'✓':'✕'});$('next').textContent=t('next');
-    root.querySelector('.say').innerHTML=`<strong>${t(i===q.ans?'right':'wrong')}</strong> ${q.say}`;root.querySelector('.after').hidden=false;q.done=1;tick()}));
+    const [a,n,u]=q.hero,h=root.querySelector('.q');h.classList.add('hit'); // 질문이 있던 자리에서 정답이 크게 나타나고 배경이 밝아집니다
+    h.innerHTML=`<small>${q.q}</small><strong${a.length>14?' style="font-size:clamp(30px,8vw,48px)"':''}>${a}</strong> <em><span data-n="${n}">${num(n)}</span>${u}</em>`;
+    root.querySelector('.say').innerHTML=`<strong>${t(i===q.ans?'right':'wrong')}</strong> ${q.say}`;root.querySelector('.after').hidden=false;q.done=1;$('next').classList.remove('quiet');$('bg').classList.add('lit');numbers(root);tick()}));
 }
 function tick(){
   seg?.cancel();seg=null;const e=$('seg').children[at];$('play').textContent=t(auto?'pause':'play');e.classList.toggle('done',!auto);
   if(A[at].quiz&&!A[at].quiz.done)return; // 답을 고를 때까지 기다립니다
+  if(A[at].vows&&!vow)return;
   if('pick' in A[at]&&!calm.matches){e.classList.add('done');return} // 발표가 끝나면 스스로 넘어갑니다
   if(!auto)return;
   seg=e.firstChild.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:A[at].hold||HOLD,fill:'forwards'});
@@ -424,15 +455,15 @@ function tick(){
 }
 async function show(i){
   if(i<0||i>=A.length||i===at)return;
-  clearTimeout(spin);const first=at<0,back=i<at,me=token={};at=i;if(A[i].quiz)delete A[i].quiz.done;
+  clearTimeout(spin);$('bg').className='p'+i%4;$('next').classList.remove('quiet');const first=at<0,back=i<at,me=token={};at=i;if(A[i].quiz)delete A[i].quiz.done;
   [...$('seg').children].forEach((e,k)=>e.classList.toggle('done',k<i));
   $('prev').disabled=!i;$('next').textContent=t(i===A.length-1?'again':'next');tick();
   if(!calm.matches&&!first){await $('stage').animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${back?16:-16}px)`}],{duration:180,easing:'ease-in'}).finished.catch(()=>{});if(token!==me)return}
-  $('stage').innerHTML=A[i].h;const s=$('stage').firstChild;numbers(s);if('pick' in A[i])reveal(s,A[i].pick);if(A[i].scene)play(s);if(A[i].quiz){ask(s,A[i].quiz);$('next').textContent=t('skip')}
+  $('stage').innerHTML=A[i].h;const s=$('stage').firstChild;numbers(s);if('pick' in A[i])reveal(s,A[i].pick);if(A[i].scene)play(s);if(A[i].prize)ceremony(s);if(A[i].vows)promise(s);if(A[i].quiz){ask(s,A[i].quiz);$('next').textContent=t('skip');$('next').classList.add('quiet')}
 }
-let shown=null;
-function open(d){shown=d;A=cards(d);at=-1;auto=!calm.matches;$('seg').innerHTML=A.map(()=>'<i><u></u></i>').join('');$('home').hidden=true;$('deck').hidden=false;show(0);$('next').focus({preventScroll:true})}
-function close(){clearTimeout(spin);seg?.cancel();seg=null;token=null;cancelAnimationFrame(raf);$('stage').replaceChildren();$('home').hidden=false;$('deck').hidden=true;at=-1;$('gid').focus({preventScroll:true})}
+let shown=null,vow=null;
+function open(d,keep){shown=d;if(!keep)vow=null;A=cards(d);at=-1;auto=!calm.matches;$('seg').innerHTML=A.map(()=>'<i><u></u></i>').join('');$('home').hidden=true;$('deck').hidden=false;show(0);$('next').focus({preventScroll:true})}
+function close(){clearTimeout(spin);seg?.cancel();seg=null;token=null;cancelAnimationFrame(raf);$('stage').replaceChildren();$('home').hidden=false;$('deck').hidden=true;at=-1;$('bg').className='';$('gid').focus({preventScroll:true})}
 
 addEventListener('lang',()=>{if(!$('deck').hidden){const i=at;clearTimeout(spin);A=cards(shown);at=-1;show(i)}});
 
@@ -445,21 +476,22 @@ async function draw(){
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   const all=[x.id,x.year,x.name.join(''),t('whoseLine','',''),t('title'),...x.st.flat()].join('');
   await Promise.all([300,400,600,700].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,all).catch(()=>{})));
-  const [face,shot]=await Promise.all([x.avatar&&picture(x.avatar),tall&&x.shot&&picture(x.shot)]);
+  const face=x.avatar&&await picture(x.avatar);
   const round=(i,X,Y,w,h,R)=>{const z=Math.max(w/i.naturalWidth,h/i.naturalHeight),a=w/z,b=h/z;g.save();g.beginPath();g.roundRect(X,Y,w,h,R);g.clip();g.drawImage(i,(i.naturalWidth-a)/2,0,a,b,X,Y,w,h);g.restore()};
   const put=(q,X,Y,size,w,col,max=1e4,al='left')=>{g.textAlign=al;g.fillStyle=col;g.letterSpacing=(size>60?-.04:-.015)*size+'px';let s=size;do{g.font=`${w} ${s}px ${F}`}while(g.measureText(q).width>max&&(s-=2)>size*.55);
     if(g.measureText(q).width>max){while(q.length>1&&g.measureText(q+'…').width>max)q=q.slice(0,-1);q+='…'}g.fillText(q,X,Y)};
   const cells=(X,Y,w)=>{const n=Math.ceil(x.cal.length/7),p=w/n,r=p*.82;x.cal.forEach((l,i)=>{if(l<0)return;g.fillStyle=v('g'+l);g.beginPath();g.roundRect(X+(i/7|0)*p,Y+i%7*p,r,r,r*.25);g.fill()});return p*7};
-  const rows=(X,Y,w,h,L,a,b)=>L.forEach(([k,q],i)=>{const y=Y+i*h;g.fillStyle=v('line');g.fillRect(X,y,w,2);put(k,X,y+h/2+a*.36,a,400,v('sub'));g.font=`400 ${a}px ${F}`;put(q,X+w,y+h/2+b*.36,b,600,v('ink'),w-g.measureText(k).width-30,'right')});
+  const rows=(X,Y,w,h,L,a,b)=>L.forEach(([k,q],i)=>{const y=Y+i*h;g.fillStyle=v('line');g.fillRect(X,y,w,2);if(i===L.length-1)g.fillRect(X,y+h,w,2);put(k,X,y+h/2+a*.36,a,400,v('sub'));g.font=`400 ${a}px ${F}`;put(q,X+w,y+h/2+b*.36,b,600,v('ink'),w-g.measureText(k).width-30,'right')});
   g.fillStyle=v('bg');g.fillRect(0,0,W,H);
-  if(tall){const m=96,w=W-m*2;
-    const u=shot?-90:0;if(face){round(face,m,shot?150:190,104,104,52);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.arc(m+52,(shot?150:190)+52,52,0,7);g.stroke()}
-    put(t('whoseLine',x.id,x.year),face?m+132:m,(shot?216:256),44,500,v('sub'),w-(face?132:0));put(x.name[0],m,470+u,136,300,v('ink'),w);put(x.name[1],m,630+u,136,700,v('ink'),w);
-    let y=750;if(shot){const h=Math.min(560,Math.max(420,w*shot.naturalHeight/shot.naturalWidth));round(shot,m,620,w,h,24);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.roundRect(m,620,w,h,24);g.stroke();y=620+h+56}else y+=cells(m,y,w)+96;
-    rows(m,y,w,shot?104:118,x.st.slice(0,5),36,42);put(t('title'),m,H-(shot?80:120),34,500,v('sub'));
-  }else{const m=72;
-    if(face){round(face,m,76,60,60,30);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.arc(m+30,106,30,0,7);g.stroke()}put(t('whoseLine',x.id,x.year),face?m+78:m,117,30,500,v('sub'),face?402:480);put(x.name[0],m,226,84,300,v('ink'),480);put(x.name[1],m,324,84,700,v('ink'),480);
-    rows(620,84,W-620-m,62,x.st.slice(0,4),23,27);cells(m,392,W-m*2);put(t('title'),W-m,H-30,20,500,v('sub'),400,'right');
+  for(const [X,Y,c,a] of [[0,0,'g2',1.2],[W,H,'g2',.6]]){const R=Math.max(W,H)*.75,q=g.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,v(c));q.addColorStop(1,v(c)+'00');g.globalAlpha=v('glow')*a;g.fillStyle=q;g.fillRect(0,0,W,H)}g.globalAlpha=1;
+  // 마지막 카드와 같은 배치: 사진, 이름, 유형, 잔디 / 얇은 선으로 나눈 기록
+  const L=x.st.slice(0,5),who=(X,Y,R)=>{if(!face)return;round(face,X,Y,R,R,R/2);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.arc(X+R/2,Y+R/2,R/2,0,7);g.stroke()};
+  if(tall){const m=96,w=W-m*2,u=face?0:-90;
+    who(m,210,156);put(t('whoseLine',x.id,x.year),m,446+u,44,500,v('sub'),w);put(x.name[0],m,616+u,164,300,v('ink'),w);put(x.name[1],m,808+u,164,700,v('ink'),w);
+    const y=886+u;cells(m,y,w);rows(m,y+215,w,122,L,38,46);put(t('title'),m,1818,32,500,v('sub'),w);
+  }else{const m=72,w=452,h=82,Y=(H-h*L.length)/2-8,u=face?0:-50;
+    who(m,86,88);put(t('whoseLine',x.id,x.year),m,218+u,28,500,v('sub'),w);put(x.name[0],m,318+u,100,300,v('ink'),w);put(x.name[1],m,432+u,100,700,v('ink'),w);cells(m,474+u,w);
+    rows(604,Y,W-604-m,h,L,25,30);put(t('title'),W-m,H-32,20,500,v('sub'),400,'right');
   }
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
@@ -469,8 +501,9 @@ async function render(){
   URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('shot').src=url;$('shot').className=shape;$('save').disabled=$('send').disabled=false;
   document.querySelectorAll('#shape button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===shape));
 }
-// 웹에 올려 두었을 때만 주소를 붙입니다. 주소 뒤의 #아이디로 열면 그 사람의 리캡이 바로 나옵니다
-const link=()=>/^https?:$/.test(location.protocol)&&!self.claude?location.origin+location.pathname+'#'+pack.id:'';
+// 웹에 올려 두었을 때만 주소를 붙입니다. /share/아이디는 이미지를, #아이디는 전체 리캡을 바로 보여줍니다
+const BASE=location.pathname.replace(/[^/]*$/,'');
+const link=()=>/^https?:$/.test(location.protocol)&&!self.claude?location.origin+BASE+'share/'+pack.id+(vow?'?vow='+vow:''):'';
 const words=()=>[t('shareText',pack.id,pack.year,pack.name.join(' ')),...pack.st.slice(0,3).map(x=>x.join(': ')),link()].filter(Boolean).join('\n');
 async function copy(){try{await navigator.clipboard.writeText(words());return true}catch{return false}}
 $('save').addEventListener('click',async()=>{
@@ -522,7 +555,26 @@ $('stage').addEventListener('pointerdown',e=>{sx=e.target.closest('button,a')?nu
 $('stage').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)show(at+(dx<0?1:-1));else if(!A[at].quiz)show(at+(e.clientX<innerWidth*.3?-1:1))});
 $('stage').style.touchAction='pan-y';
 addEventListener('keydown',e=>{if($('deck').hidden||$('sheet').open)return;if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);else if(e.key==='Escape')close()});
-if(!self.claude){const go=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(h)){if(!$('deck').hidden)close();$('gid').value=h;start(h)}};addEventListener('hashchange',go);go()}
+/* ---------- 공유 주소: /share/아이디 ----------
+   GitHub Pages에는 그런 파일이 없으므로 404.html이 ?share=아이디로 넘겨주고, 여기서 주소를 되돌려 놓습니다 */
+let seen=null,vurl='';
+const leave=h=>{history.replaceState(null,'',BASE+h);seen=null;$('view').hidden=true};
+async function paintCard(){
+  if(!seen)return;const me=paintCard.t={};A=cards(seen);shape=innerWidth>innerHeight?'wide':'tall';const b=await draw();if(paintCard.t!==me||!b||$('view').hidden)return;
+  URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(b);$('card').src=vurl;$('card').alt=words().split('\n').slice(0,4).join(', ');$('card').hidden=$('full').hidden=false;$('vmsg').textContent='';
+}
+async function view(id,v){
+  history.replaceState(null,'',`${BASE}share/${id}${v?'?vow='+v:''}`);$('home').hidden=true;$('view').hidden=false;$('vmsg').textContent=t('viewLoad',id);
+  try{const d=await load(id,()=>{});if($('view').hidden)return;if(!d.total&&!d.prTotal&&!d.repoTotal)$('vmsg').textContent=t('empty',id,YEAR);else{seen=d;vow=v;await paintCard()}}
+  catch(e){if(!e.say&&!(e instanceof TypeError))console.error(e);$('vmsg').textContent=e.say?t(...e.say):t(e instanceof TypeError?'offline':'broken')}
+}
+$('full').addEventListener('click',()=>{const d=seen;leave('#'+d.id);open(d,1)});
+$('mine').addEventListener('click',()=>{leave('');vow=null;$('home').hidden=false;$('gid').focus()});
+let wideNow=innerWidth>innerHeight;addEventListener('resize',()=>{const w=innerWidth>innerHeight;if(w!==wideNow){wideNow=w;paintCard()}});
+addEventListener('lang',()=>paintCard());new MutationObserver(()=>paintCard()).observe(document.documentElement,{attributeFilter:['data-mode']});
+const asked=new URLSearchParams(location.search),guest=asked.get('share')||'';
+if(!self.claude&&/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(guest))view(guest,Object.hasOwn(I18N.en.vow,asked.get('vow')||'')?asked.get('vow'):null);
+else if(!self.claude){const go=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(h)){if(!$('deck').hidden)close();$('gid').value=h;start(h)}};addEventListener('hashchange',go);go()}
 self.claude?.hot?.snapshot?.(()=>({id:$('gid').value}));
 self.claude?.hot?.ready?.(d=>{if(d?.id)$('gid').value=d.id});
 }
