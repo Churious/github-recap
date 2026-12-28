@@ -82,26 +82,98 @@ dialog{margin:auto;border:0;border-radius:20px;background:var(--bg);color:var(--
 @keyframes pop{from{transform:scale(0)}}@keyframes in{from{opacity:0;transform:translateY(28px)}}@keyframes fade{from{opacity:0}}@keyframes up{from{transform:scaleY(0)}}@keyframes side{from{transform:scaleX(0)}}
 </style>
 <script>
+// 다국어: 언어를 더하려면 I18N에 같은 키로 한 벌을 추가하면 됩니다. 빠진 키는 영어로 보여줍니다
+const I18N={
+ko:{
+  name:'한국어',short:'KO',locale:'ko-KR',title:'GitHub 연말 리캡',desc:'GitHub 아이디를 넣으면 한 해를 돌아보는 연말 리캡',
+  light:'화이트 모드',dark:'다크 모드',motionOn:'애니메이션 켜기',motionOff:'애니메이션 끄기',still:'이 기기는 애니메이션을 줄이도록 설정되어 있어 움직임을 꺼 두었습니다.',
+  hello:'올해 GitHub,<br>어떻게 보냈나요?',idLabel:'GitHub 아이디',go:'리캡 보기',publicOnly:'공개 저장소 기록만 사용합니다.',
+  play:'재생',pause:'멈춤',close:'닫기',prev:'이전',next:'다음',again:'다시 보기',
+  needId:'GitHub 아이디를 입력해 주세요.',badId:'GitHub 아이디는 영문, 숫자, 하이픈으로만 이루어집니다.',loading:(id,y)=>`${id}의 ${y}년 기록을 찾는 중입니다.`,empty:(id,y)=>`${id}의 ${y}년 공개 기록을 찾지 못했습니다. 비공개 활동은 볼 수 없습니다.`,
+  notFound:'그 아이디를 찾지 못했습니다. 철자를 확인해 주세요.',limited:s=>`GitHub 조회 한도에 닿았습니다. ${s>90?Math.ceil(s/60)+'분':s+'초'} 뒤에 다시 시도해 주세요.`,down:c=>`GitHub가 응답하지 않습니다 (${c}). 잠시 뒤에 다시 시도해 주세요.`,offline:'GitHub에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',broken:'기록을 정리하다가 문제가 생겼습니다. 다시 시도해 주세요.',
+  date:(m,d)=>`${m}월 ${d}일`,units:['일','시간','분','초'],unit:(n,u)=>n+u,months:['1월','12월'],days:['월','화','수','목','금','토','일'],weekday:k=>I18N.ko.days[k]+'요일',
+  hours:['0시','6시','12시','18시','24시'],
+  when:['새벽','아침','한낮','저녁'],how:['스프린터','마라토너','개척자','산책자'],quiet:['조용한','한 해'],
+  span:['자정부터 새벽 6시 사이','아침 6시부터 정오 사이','정오부터 저녁 6시 사이','저녁 6시부터 자정 사이'],
+  why:(p,i,cut,how)=>`${cut?`최근 커밋 ${cut}개 중 `:'커밋의 '}${p}%가 ${I18N.ko.span[i]}에 나왔습니다. ${how}`,
+  howWhy:[p=>`그리고 한 번 몰아칠 때 전체의 ${p}%를 남겼습니다.`,(n,cut)=>`커밋한 날은 ${cut?'최근 기록만 봐도 ':''}${n}일입니다.`,n=>`새 저장소도 ${n}개나 열었습니다.`,n=>`${n}일 동안 자기 속도로 걸었습니다.`],
+  noMsg:'(메시지 없음)',
+  award:{undo:['올해의 변심상',t=>`${t} 만에 되돌린 PR`],rep:['올해의 한 우물상',n=>`같은 메시지로 ${n}번 커밋`],fast:['올해의 초고속상',t=>`연 지 ${t} 만에 합친 PR`],late:['올해의 불침번상',t=>`새벽 ${t}의 커밋`],long:['올해의 장문상',n=>`한 줄에 ${n}자`]},
+  guess:'맞혀 보세요',right:'정답입니다.',wrong:'아쉽습니다.',
+  calLabel:y=>`${y}년 날짜별 커밋`,cover:'GitHub 리캡',whose:(id,y)=>`${id}의<br>${y}년`,whoseLine:(id,y)=>`${id}의 ${y}년`,coverText:'숫자보다 습관과 장면을 모았습니다.',calCut:n=>`최근 커밋 ${n}개만 표시`,calHint:'진할수록 커밋이 많은 날',
+  dayQ:'가장 자주 커밋한<br>요일은?',dayA:(p,d,cut)=>`${cut?`최근 커밋 ${cut}개 중 `:''}${p}%가 ${d}에 나왔습니다.`,
+  gapH:'가장 오래 조용했던 시간',gapUnit:'일',gap:(a,b,r)=>`${a} 이후 공개 커밋이 멈췄다가, ${b}에 ${r} 저장소에서 다시 시작됐습니다.`,gapLast:'쉬기 전 마지막 커밋',gapFirst:'돌아온 첫 커밋',
+  dayH:'올해의 하루를 다시 봅니다',dayText:(d,t,len,r,n)=>`${d} ${t}부터 ${len} 동안, ${r}에 커밋 ${n}개를 쏟아냈습니다.`,rest:t=>`${t} 쉼`,
+  wordQ:'커밋 메시지를<br>가장 많이 연 단어는?',wordA:(n,w,cut)=>`${cut?`최근 커밋 ${cut}개 중 `:''}${n}개가 “${w}” 하고 말문을 열었습니다.`,
+  growH:'연초의 나, 연말의 나',grow:{better:'메시지가<br>꼼꼼해졌습니다',more:'할 말이<br>많아졌습니다',less:'말수가<br>줄었습니다',same:'한결같은<br>한 해였습니다'},growText:n=>`올해 처음과 마지막 커밋 ${n}개씩을 비교했습니다.`,early:'연초',lateYear:'연말',growStat:(l,n,f)=>`평균 ${l}자, 형식을 갖춘 메시지 ${n}개 중 ${f}개`,
+  prizeH:(id,y)=>`${y} ${id} 시상식`,prize:'수상자는 모두<br>본인입니다',
+  typeWait:'언제, 어떻게 커밋했는지 살펴봤습니다',typeIs:'당신의 유형은',
+  nextH:y=>`${y}년 첫 커밋 예측`,nextDay:(d,w,h)=>`1월 ${d}일<br>${w} ${h?`${h<6?'새벽':h<12?'아침':h<18?'오후':'밤'} ${h%12||12}시`:'자정'}`,nextText:'올해 가장 자주 커밋한 요일과 시간으로 찍어 봤습니다. 재미로 보는 예측입니다.',
+  row:{dow:'나의 요일',hot:'가장 뜨거웠던 날',gap:'가장 긴 휴식',word:'커밋을 여는 말',award:'대표 수상',commits:'공개 커밋',repos:'새 저장소'},count:n=>n+'개',nDays:n=>n+'일',
+  share:'공유하기',basis:(c,p,r,d)=>`공개 커밋 ${c}개, 공개 PR ${p}개, 새 저장소 ${r}개를 바탕으로 했습니다. 기본 브랜치에서 검색된 기록만, ${d}까지, 한국 시간 기준입니다.`,basisCut:n=>` 세부 내용은 최근 커밋 ${n}개에서 뽑았습니다.`,partial:' GitHub 검색이 일부만 응답해 빠진 기록이 있을 수 있습니다.',
+  shotAlt:'공유 이미지 미리보기',shapeLabel:'이미지 모양',tall:'세로',wide:'가로',save:'이미지 저장',copy:'문구 복사',shareText:(id,y,n)=>`${id}의 ${y}년 GitHub 유형은 “${n}”`,
+  saved:'이미지를 저장했습니다.',byHand:'미리보기 이미지를 길게 누르거나 오른쪽 클릭해 저장해 주세요.',cantSave:'이 화면에서는 바로 저장할 수 없습니다.',saveNo:'저장을 취소했습니다.',saveWait:'저장 확인 창이 이미 열려 있습니다. 잠시 뒤에 다시 눌러 주세요.',saveFail:'저장하지 못했습니다.',
+  sent:'공유 창으로 보냈습니다.',sendNo:'공유를 취소했습니다.',sendCopied:'여기서는 공유 창을 열 수 없어 문구를 복사했습니다. 저장한 이미지와 함께 붙여 넣어 주세요.',sendFail:'여기서는 공유 창을 열 수 없습니다. 이미지를 저장해서 올려 주세요.',copied:'문구를 복사했습니다.',copyFail:'복사하지 못했습니다. 브라우저의 복사 권한을 확인해 주세요.'
+},
+en:{
+  name:'English',short:'EN',locale:'en-US',title:'GitHub Year in Review',desc:'Enter a GitHub username and look back on the year',
+  light:'Light mode',dark:'Dark mode',motionOn:'Turn on animation',motionOff:'Turn off animation',still:'This device is set to reduce motion, so animation is off.',
+  hello:'How was your year<br>on GitHub?',idLabel:'GitHub username',go:'See recap',publicOnly:'Only public repositories are used.',
+  play:'Play',pause:'Pause',close:'Close',prev:'Back',next:'Next',again:'Replay',
+  needId:'Enter a GitHub username.',badId:'GitHub usernames only have letters, numbers and hyphens.',loading:(id,y)=>`Looking up ${id}’s ${y}.`,empty:(id,y)=>`No public activity found for ${id} in ${y}. Private activity isn’t visible.`,
+  notFound:'No GitHub user with that name. Check the spelling.',limited:s=>`GitHub’s search limit was reached. Try again in ${s>90?Math.ceil(s/60)+' minutes':I18N.en.unit(s,'second')}.`,down:c=>`GitHub isn’t responding (${c}). Try again in a moment.`,offline:'Couldn’t reach GitHub. Check your connection and try again.',broken:'Something went wrong while putting this together. Try again.',
+  date:(m,d)=>`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${d}`,units:['day','hour','minute','second'],unit:(n,u)=>`${n} ${u}${String(n)==='1'?'':'s'}`,months:['Jan','Dec'],days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],weekday:k=>['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][k],
+  hours:['12 AM','6 AM','12 PM','6 PM','12 AM'],
+  when:['Midnight','Morning','Midday','Evening'],how:['Sprinter','Marathoner','Pioneer','Wanderer'],quiet:['A quiet','year'],
+  span:['between midnight and 6 AM','between 6 AM and noon','between noon and 6 PM','between 6 PM and midnight'],
+  why:(p,i,cut,how)=>`${p}% of your ${cut?`latest ${cut} commits`:'commits'} landed ${I18N.en.span[i]}. ${how}`,
+  howWhy:[p=>`One single burst made up ${p}% of them all.`,(n,cut)=>`You committed on ${I18N.en.unit(n,'day')}${cut?', counting recent ones alone':''}.`,n=>`You also opened ${n} new repositories.`,n=>`You went at your own pace over ${I18N.en.unit(n,'day')}.`],
+  noMsg:'(no message)',
+  award:{undo:['Change of Heart Award',t=>`PR reverted after ${t}`],rep:['Broken Record Award',n=>`Same message, ${n} commits`],fast:['Speed Merge Award',t=>`PR merged in ${t}`],late:['Night Watch Award',t=>`A commit at ${t}`],long:['Novelist Award',n=>`${n} characters in one line`]},
+  guess:'Take a guess',right:'Correct.',wrong:'Not quite.',
+  calLabel:y=>`Commits by day in ${y}`,cover:'GitHub recap',whose:(id,y)=>`${id}’s<br>${y}`,whoseLine:(id,y)=>`${id}’s ${y}`,coverText:'Fewer numbers, more habits and moments.',calCut:n=>`Latest ${n} commits only`,calHint:'Darker means more commits',
+  dayQ:'Which day did you<br>commit most?',dayA:(p,d,cut)=>`${p}% of ${cut?`your latest ${cut}`:'them'} were on ${d}s.`,
+  gapH:'Your longest quiet spell',gapUnit:' days',gap:(a,b,r)=>`Public commits stopped after ${a}, then picked up again on ${b} in ${r}.`,gapLast:'Last commit before the break',gapFirst:'First commit back',
+  dayH:'Replaying your day of the year',dayText:(d,t,len,r,n)=>`Starting ${d} at ${t}, you poured ${n} commits into ${r} over ${len}.`,rest:t=>`${t} off`,
+  wordQ:'Which word opened<br>most commit messages?',wordA:(n,w,cut)=>`${n} of your ${cut?`latest ${cut} commits`:'commits'} started with “${w}”.`,
+  growH:'Early you, late you',grow:{better:'Your messages<br>got neater',more:'You had<br>more to say',less:'You used<br>fewer words',same:'Steady<br>all year'},growText:n=>`Comparing your first and last ${n} commits of the year.`,early:'Early in the year',lateYear:'Late in the year',growStat:(l,n,f)=>`${l} characters on average, ${f} of ${n} in conventional format`,
+  prizeH:(id,y)=>`The ${y} ${id} Awards`,prize:'Every winner<br>is you',
+  typeWait:'We looked at when and how you commit',typeIs:'Your type is',
+  nextH:y=>`Your first commit of ${y}`,nextDay:(d,w,h)=>`${w}, Jan ${d}<br>${h?`${h%12||12} ${h<12?'AM':'PM'}`:'midnight'}`,nextText:'A guess from the day and hour you committed most this year. Just for fun.',
+  row:{dow:'Top day',hot:'Busiest day',gap:'Longest break',word:'Favorite opener',award:'Top award',commits:'Public commits',repos:'New repositories'},count:n=>n,nDays:n=>I18N.en.unit(n,'day'),
+  share:'Share',basis:(c,p,r,d)=>`Public commits: ${c}, PRs: ${p}, new repositories: ${r}. Default branches only, from GitHub search through ${d}, Korea time.`,basisCut:n=>` Details come from the latest ${n} commits.`,partial:' GitHub search returned partial results, so some activity may be missing.',
+  shotAlt:'Preview of the share image',shapeLabel:'Image shape',tall:'Tall',wide:'Wide',save:'Save image',copy:'Copy text',shareText:(id,y,n)=>`${id}’s ${y} GitHub type: “${n}”`,
+  saved:'Image saved.',byHand:'Press and hold or right-click the preview to save it.',cantSave:'This view can’t save files directly.',saveNo:'Save canceled.',saveWait:'A save prompt is already open. Try again in a moment.',saveFail:'Couldn’t save the image.',
+  sent:'Sent to the share sheet.',sendNo:'Share canceled.',sendCopied:'Sharing isn’t available here, so the text was copied. Paste it along with the saved image.',sendFail:'Sharing isn’t available here. Save the image and post it instead.',copied:'Text copied.',copyFail:'Couldn’t copy. Check the browser’s clipboard permission.'
+}};
+let lang=(()=>{const ok=x=>x&&Object.hasOwn(I18N,x)?x:null;let own=null;try{own=localStorage.getItem('recap-lang')}catch{}return ok(new URLSearchParams(location.search).get('lang'))||ok(own)||(navigator.languages||[navigator.language]).map(x=>ok(String(x).slice(0,2).toLowerCase())).find(Boolean)||'en'})();
+const t=(k,...a)=>{const v=I18N[lang][k]??I18N.en[k];return typeof v==='function'?v(...a):v};
+function translate(){ // data-i18n은 글자, data-i18n-label은 화면 낭독기용 이름
+  document.documentElement.lang=lang;document.title=t('title');document.querySelector('meta[name=description]')?.setAttribute('content',t('desc'));
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=t(e.dataset.i18n));document.querySelectorAll('[data-i18n-label]').forEach(e=>e.setAttribute(e.tagName==='IMG'?'alt':'aria-label',t(e.dataset.i18nLabel)));
+  const K=Object.keys(I18N),n=K[(K.indexOf(lang)+1)%K.length];document.querySelectorAll('.loc').forEach(b=>{b.textContent=I18N[n].short;b.setAttribute('aria-label',I18N[n].name);b.lang=n;b.dataset.to=n});
+}
+addEventListener('DOMContentLoaded',()=>{translate();document.querySelectorAll('.loc').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.to;try{localStorage.setItem('recap-lang',lang)}catch{}translate();dispatchEvent(new Event('lang'))}))});
 // 화이트, 다크 모드: 직접 고른 값이 있으면 그것을, 없으면 보는 환경을 따릅니다
 {const R=document.documentElement,q=matchMedia('(prefers-color-scheme:dark)');let own=null;try{own=localStorage.getItem('recap-mode')}catch{}
-const set=()=>{const m=own||R.dataset.theme||(q.matches?'dark':'light');if(R.dataset.mode!==m)R.dataset.mode=m;document.querySelectorAll('.mode').forEach(b=>b.textContent=m==='dark'?'화이트 모드':'다크 모드')};
-set();q.addEventListener('change',set);new MutationObserver(set).observe(R,{attributeFilter:['data-theme']});addEventListener('DOMContentLoaded',()=>{set();document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{own=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('recap-mode',own)}catch{}set()}))})}
+const set=()=>{const m=own||R.dataset.theme||(q.matches?'dark':'light');if(R.dataset.mode!==m)R.dataset.mode=m;document.querySelectorAll('.mode').forEach(b=>b.textContent=t(m==='dark'?'light':'dark'))};
+set();q.addEventListener('change',set);addEventListener('lang',set);new MutationObserver(set).observe(R,{attributeFilter:['data-theme']});addEventListener('DOMContentLoaded',()=>{set();document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{own=R.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('recap-mode',own)}catch{}set()}))})}
 // 애니메이션: 직접 고른 값이 있으면 그것을, 없으면 기기의 '동작 줄이기' 설정을 따릅니다
 {const R=document.documentElement,q=matchMedia('(prefers-reduced-motion:reduce)'),$=i=>document.getElementById(i);let own=null;try{own=localStorage.getItem('recap-motion')}catch{}
-const set=()=>{const m=own||(q.matches?'off':'on');R.dataset.motion=m;if($('motion')){$('motion').textContent=m==='on'?'애니메이션 끄기':'애니메이션 켜기';$('still').hidden=!!own||m==='on'}},flip=()=>{own=R.dataset.motion==='on'?'off':'on';try{localStorage.setItem('recap-motion',own)}catch{}set()};
-set();q.addEventListener('change',set);addEventListener('DOMContentLoaded',()=>{set();$('motion').addEventListener('click',flip);$('wake').addEventListener('click',flip)})}
+const set=()=>{const m=own||(q.matches?'off':'on');R.dataset.motion=m;if($('motion')){$('motion').textContent=t(m==='on'?'motionOff':'motionOn');$('still').hidden=!!own||m==='on'}},flip=()=>{own=R.dataset.motion==='on'?'off':'on';try{localStorage.setItem('recap-motion',own)}catch{}set()};
+set();q.addEventListener('change',set);addEventListener('lang',set);addEventListener('DOMContentLoaded',()=>{set();$('motion').addEventListener('click',flip);$('wake').addEventListener('click',flip)})}
 </script></head><body>
-<div id="home"><div class="top"><button id="motion">애니메이션 끄기</button><button class="mode">다크 모드</button></div><div class="wrap">
-<div class="t"><h1>올해 GitHub,<br>어떻게 보냈나요?</h1><div><label for="gid">GitHub 아이디</label>
-<form id="form"><input id="gid" name="github" placeholder="octocat" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"><button id="go">리캡 보기</button></form>
-<div id="msg" role="status">공개 저장소 기록만 사용합니다.</div><div id="still" hidden><p>이 기기는 애니메이션을 줄이도록 설정되어 있어 움직임을 꺼 두었습니다.</p><button id="wake" type="button">애니메이션 켜기</button></div></div></div>
+<div id="home"><div class="top"><button id="motion">애니메이션 끄기</button><button class="mode">다크 모드</button><button class="loc">EN</button></div><div class="wrap">
+<div class="t"><h1 data-i18n="hello">올해 GitHub,<br>어떻게 보냈나요?</h1><div><label for="gid" data-i18n="idLabel">GitHub 아이디</label>
+<form id="form"><input id="gid" name="github" placeholder="octocat" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60"><button id="go" data-i18n="go">리캡 보기</button></form>
+<div id="msg" role="status" data-i18n="publicOnly">공개 저장소 기록만 사용합니다.</div><div id="still" hidden><p data-i18n="still">이 기기는 애니메이션을 줄이도록 설정되어 있어 움직임을 꺼 두었습니다.</p><button id="wake" type="button" data-i18n="motionOn">애니메이션 켜기</button></div></div></div>
 </div></div>
 <div id="deck" hidden><div id="stage" aria-live="polite"></div>
-<div class="top"><div id="seg" aria-hidden="true"></div><button class="mode">다크 모드</button><button id="play">멈춤</button><button id="exit">닫기</button></div>
-<div id="nav"><button id="prev">이전</button><button id="next">다음</button></div></div>
-<dialog id="sheet" aria-label="공유하기"><div class="sh"><div class="shot"><img id="shot" alt="공유 이미지 미리보기"></div>
-<div class="do"><h2>공유하기</h2><div id="shape" role="group" aria-label="이미지 모양"><button type="button" data-s="tall" aria-pressed="true">세로</button><button type="button" data-s="wide" aria-pressed="false">가로</button></div>
-<button type="button" id="save">이미지 저장</button><button type="button" id="send">공유하기</button><button type="button" id="text">문구 복사</button><p id="told" role="status"></p><button type="button" id="done">닫기</button></div></div></dialog>
+<div class="top"><div id="seg" aria-hidden="true"></div><button class="mode">다크 모드</button><button class="loc">EN</button><button id="play">멈춤</button><button id="exit" data-i18n="close">닫기</button></div>
+<div id="nav"><button id="prev" data-i18n="prev">이전</button><button id="next">다음</button></div></div>
+<dialog id="sheet" aria-label="공유하기" data-i18n-label="share"><div class="sh"><div class="shot"><img id="shot" alt="공유 이미지 미리보기" data-i18n-label="shotAlt"></div>
+<div class="do"><h2 data-i18n="share">공유하기</h2><div id="shape" role="group" aria-label="이미지 모양" data-i18n-label="shapeLabel"><button type="button" data-s="tall" aria-pressed="true" data-i18n="tall">세로</button><button type="button" data-s="wide" aria-pressed="false" data-i18n="wide">가로</button></div>
+<button type="button" id="save" data-i18n="save">이미지 저장</button><button type="button" id="send" data-i18n="share">공유하기</button><button type="button" id="text" data-i18n="copy">문구 복사</button><p id="told" role="status"></p><button type="button" id="done" data-i18n="close">닫기</button></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -110,11 +182,11 @@ const calm={get matches(){return document.documentElement.dataset.motion!=='on'}
 const kst=t=>new Date((t+32400)*1e3);            // 한국 시간은 UTC 메서드로 읽습니다
 const p2=n=>String(n).padStart(2,'0');
 const hm=t=>{const d=kst(t);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())};
-const md=t=>{const d=kst(t);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`};
-const num=n=>Number(n).toLocaleString('ko-KR');
-const dur=s=>{s=Math.round(s);const u=[[86400,'일'],[3600,'시간'],[60,'분'],[1,'초']],k=Math.max(0,u.findIndex(x=>s>=x[0])),a=s<1?3:k,o=[];
+const md=x=>{const d=kst(x);return t("date",d.getUTCMonth()+1,d.getUTCDate())};
+const num=n=>Number(n).toLocaleString(t('locale'));
+const dur=s=>{s=Math.round(s);const U=t('units'),u=[86400,3600,60,1].map((v,i)=>[v,U[i]]),k=Math.max(0,u.findIndex(x=>s>=x[0])),a=s<1?3:k,o=[];
   for(const [v,n] of u.slice(a,a+2)){const q=Math.floor(s/v);s-=q*v;if(q||!o.length)o.push([q,n])}return o};
-const durT=s=>dur(s).map(x=>x.join('')).join(' ');
+const durT=s=>dur(s).map(x=>t('unit',...x)).join(' ');
 const now=kst(Date.now()/1e3),YEAR=now.getUTCMonth()?now.getUTCFullYear():now.getUTCFullYear()-1; // 1월에는 지난해를 봅니다
 
 /* ---------- GitHub에서 가져오기 ---------- */
@@ -122,9 +194,9 @@ const PAGES=5;
 async function api(path){
   const r=await fetch('https://api.github.com/search/'+path,{headers:{Accept:'application/vnd.github+json'}});
   if(r.ok)return r.json();
-  if(r.status===422)throw{say:'그 아이디를 찾지 못했습니다. 철자를 확인해 주세요.'};
-  if(r.status===403||r.status===429){const s=Math.ceil(r.headers.get('x-ratelimit-reset')-Date.now()/1e3);throw{soft:1,say:`GitHub 조회 한도에 닿았습니다. ${s>0&&s<3700?(s>90?Math.ceil(s/60)+'분':s+'초'):'1분'} 뒤에 다시 시도해 주세요.`}}
-  throw{soft:1,say:`GitHub가 응답하지 않습니다 (${r.status}). 잠시 뒤에 다시 시도해 주세요.`};
+  if(r.status===422)throw{say:['notFound']};
+  if(r.status===403||r.status===429){const s=Math.ceil(r.headers.get('x-ratelimit-reset')-Date.now()/1e3);throw{soft:1,say:['limited',s>0&&s<3700?s:60]}}
+  throw{soft:1,say:['down',r.status]};
 }
 async function load(id,step){
   const y=YEAR,span=encodeURIComponent(`${y}-01-01T00:00:00+09:00..${y}-12-31T23:59:59+09:00`),e=encodeURIComponent(id);
@@ -138,7 +210,7 @@ async function load(id,step){
   all+=more.length;
   await Promise.all(more.map(async([to,q])=>{const got=(await get(q)).items;to.items=to.items.concat(got)}));
   const T=s=>Math.floor(Date.parse(s)/1e3);
-  return{id:c.items[0]?.author?.login||id,year:y,day:md(Date.now()/1e3),total:c.total_count,prTotal:p.total_count,repoTotal:r.total_count,
+  return{id:c.items[0]?.author?.login||id,year:y,day:Math.floor(Date.now()/1e3),total:c.total_count,prTotal:p.total_count,repoTotal:r.total_count,
     partial:c.incomplete_results||p.incomplete_results||r.incomplete_results,
     commits:c.items.map(x=>[T(x.commit.author.date),x.repository.name,x.commit.message.split('\n')[0],x.parents.length>1?1:0]).sort((a,b)=>a[0]-b[0]),
     prs:p.items.map(x=>[T(x.created_at),x.pull_request?.merged_at?T(x.pull_request.merged_at):0,x.repository_url.split('/').pop(),x.title]).sort((a,b)=>a[0]-b[0]),
@@ -163,8 +235,8 @@ function stats(d){
   }
   const M=d.prs.filter(p=>p[1]);o.merged=M.length;
   if(M.length>=3){
-    const w=M.map(p=>p[1]-p[0]).sort((a,b)=>a-b),med=w[w.length>>1],L=[[60,'1분'],[3600,'1시간'],[86400,'하루'],[604800,'일주일'],[1e12,'']].find(l=>l[0]>med);
-    o.pr={med,within:w.filter(x=>x<L[0]).length,n:w.length,label:L[1]};
+    const w=M.map(p=>p[1]-p[0]).sort((a,b)=>a-b),med=w[w.length>>1],L=[60,3600,86400,604800,1e12].find(l=>l>med);
+    o.pr={med,within:w.filter(x=>x<L).length,n:w.length};
     // 되돌린 PR과 바로 그 원본 찾기
     const words=s=>s.toLowerCase().replace(/^[a-z]+(\([^)]*\))?!?:/,'').match(/[\p{L}\d]{5,}/gu)||[];
     let best;for(const v of M.filter(p=>/^revert\b/i.test(p[3]))){
@@ -179,15 +251,14 @@ function stats(d){
   o.langs=tally(d.repos.filter(r=>r[1]),r=>r[1]);
   if(C.length){
     const i=q.indexOf(Math.max(...q)),pct=Math.round(q[i]/C.length*100),burst=o.run?o.run.n/C.length:0,act=new Set(C.map(c=>Math.floor((c[0]+32400)/86400))).size;
-    const kind=[[0,'자정부터 새벽 6시 사이'],[1,'아침 6시부터 정오 사이'],[2,'정오부터 저녁 6시 사이'],[3,'저녁 6시부터 자정 사이']][i];
-    const how=!o.cut&&burst>=.3?[0,`그리고 한 번 몰아칠 때 전체의 ${Math.round(burst*100)}%를 남겼습니다.`]:act>=100?[1,`커밋한 날은 ${o.cut?'최근 기록만 봐도 ':''}${act}일입니다.`]:d.repoTotal>=10?[2,`새 저장소도 ${num(d.repoTotal)}개나 열었습니다.`]:[3,`${act}일 동안 자기 속도로 걸었습니다.`];
-    o.type={k:kind[0],h:how[0],why:`${o.cut?`최근 커밋 ${num(C.length)}개 중 `:'커밋의 '}${pct}%가 ${kind[1]}에 나왔습니다. ${how[1]}`};
+    const how=!o.cut&&burst>=.3?[0,Math.round(burst*100)]:act>=100?[1,act,o.cut]:d.repoTotal>=10?[2,num(d.repoTotal)]:[3,act];
+    o.type={k:i,h:how[0],why:t('why',pct,i,o.cut&&num(C.length),t('howWhy')[how[0]](...how.slice(1)))};
   }
   return o;
 }
 
 /* ---------- 유형: 언제 커밋하나(4) x 어떻게 커밋하나(4) ---------- */
-const WHEN=['새벽','아침','한낮','저녁'],HOW=['스프린터','마라토너','개척자','산책자'];
+const TYPE=(k,h)=>[t('when')[k],t('how')[h]];
 
 /* ---------- 카드 ---------- */
 const big=(n,u)=>`<div class="big ${n>9999?'m':''}"><span data-n="${n}">${num(n)}</span><small>${u}</small></div>`;
@@ -200,7 +271,7 @@ function levels(d){ // 첫 주의 빈 칸은 -1
 }
 const calendar=d=>levels(d).map((l,i)=>`<b class="${l<0?'n':l?'v'+l:''}" style="--i:${i/7|0}"></b>`).join('');
 /* ---------- 이야깃거리: 숫자가 아니라 습관과 장면을 고릅니다 ---------- */
-const DAY=['월','화','수','목','금','토','일'],day=t=>Math.floor((t+32400)/86400),wd=t=>(kst(t).getUTCDay()+6)%7,part=h=>h<6?'새벽':h<12?'아침':h<18?'오후':'밤';
+const day=t=>Math.floor((t+32400)/86400),wd=t=>(kst(t).getUTCDay()+6)%7;
 const tidy=m=>{const x=m.replace(/^[a-z]+(\([^)]*\))?!?:\s*/,'').replace(/\s*\(#\d+\)$/,'');return x[0].toUpperCase()+x.slice(1)};
 function story(d,s){
   const C=d.commits,N=C.filter(c=>!c[3]&&c[2]&&!/^merge /i.test(c[2])),o={};
@@ -209,20 +280,20 @@ function story(d,s){
   if(first.length===4&&first[0][1]>=3&&first[0][1]>first[1][1])o.word={top:first[0][0],n:first[0][1],all:first,opt:[...first].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[0])};
   if(!s.cut){let g;for(let i=1;i<C.length;i++){const n=day(C[i][0])-day(C[i-1][0]);if(n>=7&&(!g||n>g.n))g={n,a:C[i-1],b:C[i]}}o.gap=g}
   // 가장 뜨거웠던 하루: 병합 커밋은 같은 시각에 합쳐진 PR의 제목으로 바꿔 보여줍니다
-  if(s.run&&s.run.b-s.run.a<=108000){const R=C.filter(c=>c[0]>=s.run.a&&c[0]<=s.run.b).map(c=>{if(!c[3]&&!/^merge /i.test(c[2]))return[c[0],tidy(c[2]||'(메시지 없음)')];const p=d.prs.find(p=>p[2]===c[1]&&Math.abs(p[1]-c[0])<4);return p&&[c[0],tidy(p[3])]}).filter((x,i,a)=>x&&a.findIndex(y=>y&&y[1].toLowerCase()===x[1].toLowerCase())===i);
+  if(s.run&&s.run.b-s.run.a<=108000){const R=C.filter(c=>c[0]>=s.run.a&&c[0]<=s.run.b).map(c=>{if(!c[3]&&!/^merge /i.test(c[2]))return[c[0],tidy(c[2]||t('noMsg'))];const p=d.prs.find(p=>p[2]===c[1]&&Math.abs(p[1]-c[0])<4);return p&&[c[0],tidy(p[3])]}).filter((x,i,a)=>x&&a.findIndex(y=>y&&y[1].toLowerCase()===x[1].toLowerCase())===i);
     if(R.length>=5){const L=R.length-1,at=new Set([0,1,L]);let rest=0;R.forEach((x,i)=>{if(i&&x[0]-R[i-1][0]>x0(R,rest))rest=i});at.add(rest);if(rest>0)at.add(rest-1);for(let k=1;at.size<Math.min(7,R.length)&&k<20;k++)at.add(Math.round(L*((k*.382)%1)));
       o.scene={L:[...at].sort((a,b)=>a-b).map(i=>({t:R[i][0],m:R[i][1],rest:i===rest&&i&&R[i][0]-R[i-1][0]>=7200?R[i][0]-R[i-1][0]:0}))}}}
   if(!s.cut&&N.length>=20&&N[N.length-1][0]-N[0][0]>60*86400){const n=Math.min(20,N.length>>1),f=a=>({len:Math.round(a.reduce((x,c)=>x+[...c[2]].length,0)/a.length),fmt:a.filter(c=>/^[a-z]+(\([^)]*\))?!?: /.test(c[2])).length,n:a.length}),pickMsg=a=>[...a].sort((x,y)=>x[2].length-y[2].length)[a.length>>1];
     const a=N.slice(0,n),b=N.slice(-n);o.grow={a:{...f(a),m:pickMsg(a)},b:{...f(b),m:pickMsg(b)}}}
   // 시상식
-  const W=[];
-  if(s.undo)W.push(['올해의 변심상',`${durT(s.undo.s)} 만에 되돌린 PR`,tidy(s.undo.f[3])]);
-  if(s.rep)W.push(['올해의 한 우물상',`같은 메시지로 ${s.rep.n}번 커밋`,s.rep.msg]);
+  const W=[],win=(k,a,x)=>{const [n,f]=t('award')[k];W.push([n,f(a),x])};
+  if(s.undo)win('undo',durT(s.undo.s),tidy(s.undo.f[3]));
+  if(s.rep)win('rep',s.rep.n,s.rep.msg);
   const M=d.prs.filter(p=>p[1]).map(p=>[p[1]-p[0],p[3]]).sort((a,b)=>a[0]-b[0]);
-  if(M.length&&M[0][0]<3600)W.push(['올해의 초고속상',`연 지 ${durT(Math.max(1,M[0][0]))} 만에 합친 PR`,tidy(M[0][1])]);
+  if(M.length&&M[0][0]<3600)win('fast',durT(Math.max(1,M[0][0])),tidy(M[0][1]));
   const late=C.filter(c=>kst(c[0]).getUTCHours()<5).sort((a,b)=>(b[0]+32400)%86400-(a[0]+32400)%86400)[0];
-  if(late)W.push(['올해의 불침번상',`새벽 ${hm(late[0])}의 커밋`,`${md(late[0])}, ${late[1]}`]);
-  const long=[...N].sort((a,b)=>b[2].length-a[2].length)[0];if(long&&[...long[2]].length>=40)W.push(['올해의 장문상',`한 줄에 ${[...long[2]].length}자`,long[2]]);
+  if(late)win('late',hm(late[0]),`${md(late[0])}, ${late[1]}`);
+  const long=[...N].sort((a,b)=>b[2].length-a[2].length)[0];if(long&&[...long[2]].length>=40)win('long',[...long[2]].length,long[2]);
   if(W.length>=2)o.award=W.slice(0,4);
   if(C.length&&!s.cut){const h=tally(C,c=>day(c[0]))[0],X=C.filter(c=>day(c[0])===h[0]);o.hot=`${md(X[0][0])}, ${tally(X,c=>c[1])[0][0]}`}
   // 습관대로라면 내년 첫 커밋은 언제일까
@@ -230,32 +301,32 @@ function story(d,s){
   return o;
 }
 const x0=(R,i)=>i?R[i][0]-R[i-1][0]:0;
-const quiz=(q,opt,ans,say,rows)=>({h:`<section class="wrap"><div class="t"><h2>맞혀 보세요</h2><div class="big name q">${q}</div><p class="say" aria-live="polite"></p></div><div class="g"><div class="opts">${opt.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div class="after" hidden>${rows}</div></div></section>`,quiz:{ans,say}});
+const quiz=(q,opt,ans,say,rows)=>({h:`<section class="wrap"><div class="t"><h2>${t('guess')}</h2><div class="big name q">${q}</div><p class="say" aria-live="polite"></p></div><div class="g"><div class="opts">${opt.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div class="after" hidden>${rows}</div></div></section>`,quiz:{ans,say}});
 const rowsOf=(L,top)=>{const m=Math.max(...L.map(x=>x[1]),1);return `<div class="lang">${L.map(([l,n],i)=>`<div class="${n===top?'peak':''}" style="--i:${i}"><span>${esc(l)}</span><u style="width:${n/m*100}%"></u><span>${n}</span></div>`).join('')}</div>`};
 function cards(d){
-  const s=stats(d),o=story(d,s),id=esc(d.id),A=[],cal=`<div class="cal" role="img" aria-label="${d.year}년 날짜별 커밋">${calendar(d)}</div>`,some=s.cut?`최근 커밋 ${num(d.commits.length)}개 중 `:'';
-  A.push(card(`<h2>GitHub 리캡</h2><div class="big name" style="overflow-wrap:anywhere">${id}의<br>${d.year}년</div><p>숫자보다 습관과 장면을 모았습니다.</p>`,`<div>${cal}<div class="cap"><span>1월</span><span>${s.cut?`최근 커밋 ${num(d.commits.length)}개만 표시`:'진할수록 커밋이 많은 날'}</span><span>12월</span></div></div>`));
+  const s=stats(d),o=story(d,s),id=esc(d.id),A=[],cal=`<div class="cal" role="img" aria-label="${t('calLabel',d.year)}">${calendar(d)}</div>`,few=s.cut&&num(d.commits.length),yr=t('months'),dn=k=>t('weekday',k);
+  A.push(card(`<h2>${t('cover')}</h2><div class="big name" style="overflow-wrap:anywhere">${t('whose',id,d.year)}</div><p>${t('coverText')}</p>`,`<div>${cal}<div class="cap"><span>${yr[0]}</span><span>${s.cut?t('calCut',few):t('calHint')}</span><span>${yr[1]}</span></div></div>`));
   if(o.dow){const {v,i,opt}=o.dow,p=Math.round(v[i]/d.commits.length*100);
-    A.push(quiz('가장 자주 커밋한<br>요일은?',opt.map(k=>DAY[k]+'요일'),opt.indexOf(i),`${some}${p}%가 ${DAY[i]}요일에 나왔습니다.`,rowsOf(v.map((n,k)=>[DAY[k]+'요일',n]),v[i])));}
+    A.push(quiz(t('dayQ'),opt.map(dn),opt.indexOf(i),t('dayA',p,dn(i),few),rowsOf(v.map((n,k)=>[dn(k),n]),v[i])));}
   if(o.gap){const g=o.gap,z=Date.UTC(d.year,0,1)/864e5,Y=365,l=(day(g.a[0])-z)/Y*100,w=g.n/Y*100;
-    A.push(card(`<h2>가장 오래 조용했던 시간</h2>${big(g.n,'일')}<p>${md(g.a[0])} 이후 공개 커밋이 멈췄다가, ${md(g.b[0])}에 ${esc(g.b[1])} 저장소에서 다시 시작됐습니다.</p>`,`<div><div class="hush"><i style="left:${l}%;width:${w}%"></i><b style="left:${l}%"></b><b style="left:${l+w}%" class="back"></b></div><div class="cap"><span>1월</span><span>12월</span></div><div class="list pair" style="margin-top:20px"><div style="--i:3"><small>쉬기 전 마지막 커밋</small>${esc(g.a[2])}</div><div style="--i:6"><small>돌아온 첫 커밋</small>${esc(g.b[2])}</div></div></div>`));}
+    A.push(card(`<h2>${t('gapH')}</h2>${big(g.n,t('gapUnit'))}<p>${t('gap',md(g.a[0]),md(g.b[0]),esc(g.b[1]))}</p>`,`<div><div class="hush"><i style="left:${l}%;width:${w}%"></i><b style="left:${l}%"></b><b style="left:${l+w}%" class="back"></b></div><div class="cap"><span>${yr[0]}</span><span>${yr[1]}</span></div><div class="list pair" style="margin-top:20px"><div style="--i:3"><small>${t('gapLast')}</small>${esc(g.a[2])}</div><div style="--i:6"><small>${t('gapFirst')}</small>${esc(g.b[2])}</div></div></div>`));}
   if(o.scene){const r=s.run,L=o.scene.L;
-    A.push(card(`<h2>올해의 하루를 다시 봅니다</h2><div class="big" id="clock" data-a="${r.a}" data-b="${r.b}">${hm(r.b)}</div><p>${md(r.a)} ${hm(r.a)}부터 ${durT(Math.round((r.b-r.a)/3600)*3600)} 동안, ${esc(r.top)}에 커밋 ${num(r.n)}개를 쏟아냈습니다.</p>`,`<div class="line">${L.map(x=>`${x.rest?`<div class="rest" data-t="${x.t-1}">${durT(Math.round(x.rest/60)*60)} 쉼</div>`:''}<div data-t="${x.t}"><time>${hm(x.t)}</time><span>${esc(x.m)}</span></div>`).join('')}</div>`,{scene:1,hold:13500}));}
+    A.push(card(`<h2>${t('dayH')}</h2><div class="big" id="clock" data-a="${r.a}" data-b="${r.b}">${hm(r.b)}</div><p>${t('dayText',md(r.a),hm(r.a),durT(Math.round((r.b-r.a)/3600)*3600),esc(r.top),num(r.n))}</p>`,`<div class="line">${L.map(x=>`${x.rest?`<div class="rest" data-t="${x.t-1}">${t('rest',durT(Math.round(x.rest/60)*60))}</div>`:''}<div data-t="${x.t}"><time>${hm(x.t)}</time><span>${esc(x.m)}</span></div>`).join('')}</div>`,{scene:1,hold:13500}));}
   if(o.word){const w=o.word;
-    A.push(quiz('커밋 메시지를<br>가장 많이 연 단어는?',w.opt.map(esc),w.opt.indexOf(w.top),`${some}${w.n}개가 “${esc(w.top)}” 하고 말문을 열었습니다.`,rowsOf(w.all,w.n)));}
-  if(o.grow){const {a,b}=o.grow,better=b.fmt/b.n-a.fmt/a.n>=.3,side=(t,x,i)=>`<div style="--i:${i}"><small>${t}, ${md(x.m[0])}</small><q>${esc(x.m[2])}</q><small class="num">평균 ${x.len}자, 형식을 갖춘 메시지 ${x.n}개 중 ${x.fmt}개</small></div>`;
-    A.push(card(`<h2>연초의 나, 연말의 나</h2><div class="big name">${better?'메시지가<br>꼼꼼해졌습니다':b.len>a.len*1.3?'할 말이<br>많아졌습니다':b.len<a.len*.75?'말수가<br>줄었습니다':'한결같은<br>한 해였습니다'}</div><p>올해 처음과 마지막 커밋 ${a.n}개씩을 비교했습니다.</p>`,`<div class="list pair then">${side('연초',a,0)}${side('연말',b,5)}</div>`));}
-  if(o.award)A.push(card(`<h2>${d.year} ${id} 시상식</h2><div class="big name">수상자는 모두<br>본인입니다</div>`,`<div class="list pair prize">${o.award.map(([n,w,x],i)=>`<div style="--i:${i*7}"><small>${n}</small><strong>${w}</strong><small class="cut">${esc(x)}</small></div>`).join('')}</div>`,{hold:10000}));
+    A.push(quiz(t('wordQ'),w.opt.map(esc),w.opt.indexOf(w.top),t('wordA',w.n,esc(w.top),few),rowsOf(w.all,w.n)));}
+  if(o.grow){const {a,b}=o.grow,better=b.fmt/b.n-a.fmt/a.n>=.3,side=(w,x,i)=>`<div style="--i:${i}"><small>${w}, ${md(x.m[0])}</small><q>${esc(x.m[2])}</q><small class="num">${t('growStat',x.len,x.n,x.fmt)}</small></div>`;
+    A.push(card(`<h2>${t('growH')}</h2><div class="big name">${t('grow')[better?'better':b.len>a.len*1.3?'more':b.len<a.len*.75?'less':'same']}</div><p>${t('growText',a.n)}</p>`,`<div class="list pair then">${side(t('early'),a,0)}${side(t('lateYear'),b,5)}</div>`));}
+  if(o.award)A.push(card(`<h2>${t('prizeH',id,d.year)}</h2><div class="big name">${t('prize')}</div>`,`<div class="list pair prize">${o.award.map(([n,w,x],i)=>`<div style="--i:${i*7}"><small>${n}</small><strong>${w}</strong><small class="cut">${esc(x)}</small></div>`).join('')}</div>`,{hold:10000}));
   if(s.type){const {k,h}=s.type;
-    A.push(card(`<h2>언제, 어떻게 커밋했는지 살펴봤습니다</h2><div class="big name">당신의 유형은<span id="dots" aria-hidden="true">...</span></div>`,`<div class="types">${WHEN.map(a=>HOW.map(b=>`<div>${a}<br>${b}</div>`).join('')).join('')}</div>`,{pick:k*4+h}));
-    A.push(card(`<h2>당신의 유형은</h2><div class="big name"><span>${WHEN[k]}</span><br>${HOW[h]}!!</div><p>${s.type.why}</p>`,`<div>${bars(s.hours,()=>'',1)}<div class="cap"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div></div>`));}
+    A.push(card(`<h2>${t('typeWait')}</h2><div class="big name">${t('typeIs')}<span id="dots" aria-hidden="true">...</span></div>`,`<div class="types">${t('when').map(a=>t('how').map(b=>`<div>${a}<br>${b}</div>`).join('')).join('')}</div>`,{pick:k*4+h}));
+    A.push(card(`<h2>${t('typeIs')}</h2><div class="big name"><span>${TYPE(k,h)[0]}</span><br>${TYPE(k,h)[1]}!!</div><p>${s.type.why}</p>`,`<div>${bars(s.hours,()=>'',1)}<div class="cap">${t('hours').map(x=>`<span>${x}</span>`).join('')}</div></div>`));}
   if(o.next){const n=o.next;
-    A.push(card(`<h2>${d.year+1}년 첫 커밋 예측</h2><div class="big name">1월 ${n.d}일<br>${DAY[n.dow]}요일 ${n.hr?`${part(n.hr)} ${n.hr%12||12}시`:'자정'}</div><p>올해 가장 자주 커밋한 요일과 시간으로 찍어 봤습니다. 재미로 보는 예측입니다.</p>`,`<div class="month">${DAY.map(x=>`<small>${x}</small>`).join('')}${'<i></i>'.repeat((new Date(Date.UTC(d.year+1,0,1)).getUTCDay()+6)%7)}${Array.from({length:31},(_,i)=>`<span class="${i+1===n.d?'on':''}">${i+1}</span>`).join('')}</div>`));}
-  const st=[];
-  if(o.dow)st.push(['나의 요일',DAY[o.dow.i]+'요일']);if(o.hot)st.push(['가장 뜨거웠던 날',o.hot]);if(o.gap)st.push(['가장 긴 휴식',o.gap.n+'일']);if(o.word)st.push(['커밋을 여는 말',o.word.top]);if(o.award)st.push(['대표 수상',o.award[0][0]]);
-  if(st.length<3)st.push(['공개 커밋',num(d.total)+'개'],['새 저장소',num(d.repoTotal)+'개']);
-  A.push(card(`<h2>${id}의 ${d.year}년</h2><div class="big name">${s.type?`<span>${WHEN[s.type.k]}</span><br>${HOW[s.type.h]}`:'조용한 한 해'}</div>${cal}`,`<div><dl>${st.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><button type="button" id="share">공유하기</button><p class="note">공개 커밋 ${num(d.total)}개, 공개 PR ${num(d.prTotal)}개, 새 저장소 ${num(d.repoTotal)}개를 바탕으로 했습니다. 기본 브랜치에서 검색된 기록만, ${d.day}까지, 한국 시간 기준입니다.${s.cut?` 세부 내용은 최근 커밋 ${num(d.commits.length)}개에서 뽑았습니다.`:''}${d.partial?' GitHub 검색이 일부만 응답해 빠진 기록이 있을 수 있습니다.':''}</p></div>`));
-  pack={id:d.id,year:d.year,name:s.type?[WHEN[s.type.k],HOW[s.type.h]]:['조용한','한 해'],st,cal:levels(d)};
+    A.push(card(`<h2>${t('nextH',d.year+1)}</h2><div class="big name">${t('nextDay',n.d,dn(n.dow),n.hr)}</div><p>${t('nextText')}</p>`,`<div class="month">${t('days').map(x=>`<small>${x}</small>`).join('')}${'<i></i>'.repeat((new Date(Date.UTC(d.year+1,0,1)).getUTCDay()+6)%7)}${Array.from({length:31},(_,i)=>`<span class="${i+1===n.d?'on':''}">${i+1}</span>`).join('')}</div>`));}
+  const nm=s.type?TYPE(s.type.k,s.type.h):t('quiet'),st=[],row=t('row');
+  if(o.dow)st.push([row.dow,dn(o.dow.i)]);if(o.hot)st.push([row.hot,o.hot]);if(o.gap)st.push([row.gap,t('nDays',o.gap.n)]);if(o.word)st.push([row.word,o.word.top]);if(o.award)st.push([row.award,o.award[0][0]]);
+  if(st.length<3)st.push([row.commits,t('count',num(d.total))],[row.repos,t('count',num(d.repoTotal))]);
+  A.push(card(`<h2>${t('whoseLine',id,d.year)}</h2><div class="big name"><span>${nm[0]}</span><br>${nm[1]}</div>${cal}`,`<div><dl>${st.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><button type="button" id="share">${t('share')}</button><p class="note">${t('basis',num(d.total),num(d.prTotal),num(d.repoTotal),md(d.day))}${s.cut?t('basisCut',few):''}${d.partial?t('partial'):''}</p></div>`));
+  pack={id:d.id,year:d.year,name:nm,st,cal:levels(d)};
   return A;
 }
 
@@ -284,10 +355,10 @@ function ask(root,q){
   const B=[...root.querySelectorAll('.opts button')];
   B.forEach((b,i)=>b.addEventListener('click',()=>{if(B[0].disabled)return;
     B.forEach((x,k)=>{x.disabled=true;x.classList.toggle('yes',k===q.ans);x.classList.toggle('no',k===i&&k!==q.ans)});
-    root.querySelector('.say').innerHTML=`<strong>${i===q.ans?'정답입니다.':'아쉽습니다.'}</strong> ${q.say}`;root.querySelector('.after').hidden=false;q.done=1;tick()}));
+    root.querySelector('.say').innerHTML=`<strong>${t(i===q.ans?'right':'wrong')}</strong> ${q.say}`;root.querySelector('.after').hidden=false;q.done=1;tick()}));
 }
 function tick(){
-  seg?.cancel();seg=null;const e=$('seg').children[at];$('play').textContent=auto?'멈춤':'재생';e.classList.toggle('done',!auto);
+  seg?.cancel();seg=null;const e=$('seg').children[at];$('play').textContent=t(auto?'pause':'play');e.classList.toggle('done',!auto);
   if(A[at].quiz&&!A[at].quiz.done)return; // 답을 고를 때까지 기다립니다
   if('pick' in A[at]&&!calm.matches){e.classList.add('done');return} // 발표가 끝나면 스스로 넘어갑니다
   if(!auto)return;
@@ -298,33 +369,36 @@ async function show(i){
   if(i<0||i>=A.length||i===at)return;
   clearTimeout(spin);const first=at<0,back=i<at,me=token={};at=i;if(A[i].quiz)delete A[i].quiz.done;
   [...$('seg').children].forEach((e,k)=>e.classList.toggle('done',k<i));
-  $('prev').disabled=!i;$('next').textContent=i===A.length-1?'다시 보기':'다음';tick();
+  $('prev').disabled=!i;$('next').textContent=t(i===A.length-1?'again':'next');tick();
   if(!calm.matches&&!first){await $('stage').animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${back?16:-16}px)`}],{duration:180,easing:'ease-in'}).finished.catch(()=>{});if(token!==me)return}
   $('stage').innerHTML=A[i].h;const s=$('stage').firstChild;numbers(s);if('pick' in A[i])reveal(s,A[i].pick);if(A[i].scene)play(s);if(A[i].quiz)ask(s,A[i].quiz)
 }
-function open(d){A=cards(d);at=-1;auto=!calm.matches;$('seg').innerHTML=A.map(()=>'<i><u></u></i>').join('');$('home').hidden=true;$('deck').hidden=false;show(0);$('next').focus({preventScroll:true})}
+let shown=null;
+function open(d){shown=d;A=cards(d);at=-1;auto=!calm.matches;$('seg').innerHTML=A.map(()=>'<i><u></u></i>').join('');$('home').hidden=true;$('deck').hidden=false;show(0);$('next').focus({preventScroll:true})}
 function close(){clearTimeout(spin);seg?.cancel();seg=null;token=null;cancelAnimationFrame(raf);$('stage').replaceChildren();$('home').hidden=false;$('deck').hidden=true;at=-1;$('gid').focus({preventScroll:true})}
+
+addEventListener('lang',()=>{if(!$('deck').hidden){const i=at;clearTimeout(spin);A=cards(shown);at=-1;show(i)}});
 
 /* ---------- 공유 이미지 ---------- */
 let pack=null,shape='tall',file=null,url='';
 const saver=self.claude?.use?Promise.resolve(self.claude.use('downloads')).catch(()=>null):null;
-const tell=t=>{$('told').textContent=t};
+const tell=x=>{$('told').textContent=x};
 async function draw(){
   const x=pack,tall=shape==='tall',W=tall?1080:1200,H=tall?1920:630,cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue('--'+n).trim();
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  const all=[x.id,x.year,x.name.join(''),'의년GitHub 연말 리캡',...x.st.flat()].join('');
+  const all=[x.id,x.year,x.name.join(''),t('whoseLine','',''),t('title'),...x.st.flat()].join('');
   await Promise.all([300,400,600,700].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,all).catch(()=>{})));
-  const put=(t,X,Y,size,w,col,max=1e4,al='left')=>{g.textAlign=al;g.fillStyle=col;g.letterSpacing=(size>60?-.04:-.015)*size+'px';let s=size;do{g.font=`${w} ${s}px ${F}`}while(g.measureText(t).width>max&&(s-=2)>size*.55);
-    if(g.measureText(t).width>max){while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);t+='…'}g.fillText(t,X,Y)};
+  const put=(q,X,Y,size,w,col,max=1e4,al='left')=>{g.textAlign=al;g.fillStyle=col;g.letterSpacing=(size>60?-.04:-.015)*size+'px';let s=size;do{g.font=`${w} ${s}px ${F}`}while(g.measureText(q).width>max&&(s-=2)>size*.55);
+    if(g.measureText(q).width>max){while(q.length>1&&g.measureText(q+'…').width>max)q=q.slice(0,-1);q+='…'}g.fillText(q,X,Y)};
   const cells=(X,Y,w)=>{const n=Math.ceil(x.cal.length/7),p=w/n,r=p*.82;x.cal.forEach((l,i)=>{if(l<0)return;g.fillStyle=v('g'+l);g.beginPath();g.roundRect(X+(i/7|0)*p,Y+i%7*p,r,r,r*.25);g.fill()});return p*7};
-  const rows=(X,Y,w,h,L,a,b)=>L.forEach(([k,t],i)=>{const y=Y+i*h;g.fillStyle=v('line');g.fillRect(X,y,w,2);put(k,X,y+h/2+a*.36,a,400,v('sub'));g.font=`400 ${a}px ${F}`;put(t,X+w,y+h/2+b*.36,b,600,v('ink'),w-g.measureText(k).width-30,'right')});
+  const rows=(X,Y,w,h,L,a,b)=>L.forEach(([k,q],i)=>{const y=Y+i*h;g.fillStyle=v('line');g.fillRect(X,y,w,2);put(k,X,y+h/2+a*.36,a,400,v('sub'));g.font=`400 ${a}px ${F}`;put(q,X+w,y+h/2+b*.36,b,600,v('ink'),w-g.measureText(k).width-30,'right')});
   g.fillStyle=v('bg');g.fillRect(0,0,W,H);
   if(tall){const m=96,w=W-m*2;
-    put(`${x.id}의 ${x.year}년`,m,300,44,500,v('sub'),w);put(x.name[0],m,450,136,300,v('ink'),w);put(x.name[1],m,610,136,700,v('ink'),w);
-    const h=cells(m,730,w);rows(m,730+h+96,w,118,x.st.slice(0,5),36,42);put('GitHub 연말 리캡',m,H-120,34,500,v('sub'));
+    put(t('whoseLine',x.id,x.year),m,300,44,500,v('sub'),w);put(x.name[0],m,450,136,300,v('ink'),w);put(x.name[1],m,610,136,700,v('ink'),w);
+    const h=cells(m,730,w);rows(m,730+h+96,w,118,x.st.slice(0,5),36,42);put(t('title'),m,H-120,34,500,v('sub'));
   }else{const m=72;
-    put(`${x.id}의 ${x.year}년`,m,118,30,500,v('sub'),480);put(x.name[0],m,212,84,300,v('ink'),480);put(x.name[1],m,312,84,700,v('ink'),480);
-    rows(620,84,W-620-m,62,x.st.slice(0,4),23,27);cells(m,392,W-m*2);put('GitHub 연말 리캡',W-m,H-30,20,500,v('sub'),400,'right');
+    put(t('whoseLine',x.id,x.year),m,118,30,500,v('sub'),480);put(x.name[0],m,212,84,300,v('ink'),480);put(x.name[1],m,312,84,700,v('ink'),480);
+    rows(620,84,W-620-m,62,x.st.slice(0,4),23,27);cells(m,392,W-m*2);put(t('title'),W-m,H-30,20,500,v('sub'),400,'right');
   }
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
@@ -335,23 +409,23 @@ async function render(){
   document.querySelectorAll('#shape button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===shape));
 }
 // 웹에 올려 두었을 때만 주소를 붙입니다. 주소 뒤의 #아이디로 열면 그 사람의 리캡이 바로 나옵니다
-const link=()=>/^https?:$/.test(location.protocol)&&!self.claude?location.href.split('#')[0]+'#'+pack.id:'';
-const words=()=>[`${pack.id}의 ${pack.year}년 GitHub 유형은 “${pack.name.join(' ').trim()}”`,...pack.st.slice(0,3).map(x=>x.join(': ')),link()].filter(Boolean).join('\n');
+const link=()=>/^https?:$/.test(location.protocol)&&!self.claude?location.origin+location.pathname+'#'+pack.id:'';
+const words=()=>[t('shareText',pack.id,pack.year,pack.name.join(' ')),...pack.st.slice(0,3).map(x=>x.join(': ')),link()].filter(Boolean).join('\n');
 async function copy(){try{await navigator.clipboard.writeText(words());return true}catch{return false}}
 $('save').addEventListener('click',async()=>{
   if(!file)return;
-  if(!saver){const a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();tell('이미지를 저장했습니다.');return}
-  const hand='미리보기 이미지를 길게 누르거나 오른쪽 클릭해 저장해 주세요.',d=await Promise.race([saver,new Promise(r=>setTimeout(r,4000,null))]);
-  if(!d)return tell('이 화면에서는 바로 저장할 수 없습니다. '+hand);
-  try{await d.save({filename:file.name,data:file});tell('이미지를 저장했습니다.')}
-  catch(e){tell(e?.code==='declined'?'저장을 취소했습니다.':e?.code==='rate_limited'?'저장 확인 창이 이미 열려 있습니다. 잠시 뒤에 다시 눌러 주세요.':'저장하지 못했습니다. '+hand)}
+  if(!saver){const a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();tell(t('saved'));return}
+  const hand=' '+t('byHand'),d=await Promise.race([saver,new Promise(r=>setTimeout(r,4000,null))]);
+  if(!d)return tell(t('cantSave')+hand);
+  try{await d.save({filename:file.name,data:file});tell(t('saved'))}
+  catch(e){tell(e?.code==='declined'?t('saveNo'):e?.code==='rate_limited'?t('saveWait'):t('saveFail')+hand)}
 });
 $('send').addEventListener('click',async()=>{
   if(!file)return;const data={files:[file],text:words()};
-  try{if(!navigator.canShare?.(data))throw 0;await navigator.share(data);tell('공유 창으로 보냈습니다.')}
-  catch(e){if(e?.name==='AbortError')return tell('공유를 취소했습니다.');tell(await copy()?'여기서는 공유 창을 열 수 없어 문구를 복사했습니다. 저장한 이미지와 함께 붙여 넣어 주세요.':'여기서는 공유 창을 열 수 없습니다. 이미지를 저장해서 올려 주세요.')}
+  try{if(!navigator.canShare?.(data))throw 0;await navigator.share(data);tell(t('sent'))}
+  catch(e){if(e?.name==='AbortError')return tell(t('sendNo'));tell(t(await copy()?'sendCopied':'sendFail'))}
 });
-$('text').addEventListener('click',async()=>tell(await copy()?'문구를 복사했습니다.':'복사하지 못했습니다. 브라우저의 복사 권한을 확인해 주세요.'));
+$('text').addEventListener('click',async()=>tell(t(await copy()?'copied':'copyFail')));
 $('shape').addEventListener('click',e=>{const s=e.target.dataset.s;if(s&&s!==shape){shape=s;render()}});
 $('stage').addEventListener('click',e=>{if(!e.target.closest('#share'))return;auto=false;tick();tell('');$('sheet').showModal();render()});
 $('done').addEventListener('click',()=>$('sheet').close());
@@ -359,28 +433,28 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').clos
 new MutationObserver(()=>{if($('sheet').open)render()}).observe(document.documentElement,{attributeFilter:['data-mode']});
 
 /* ---------- 메인 화면 ---------- */
-const say=t=>{$('msg').textContent=t};
+let said=['publicOnly'];const say=(...a)=>{said=a;$('msg').textContent=t(...a)};addEventListener('lang',()=>say(...said));
 let busy=false;
 async function start(raw){
   const id=raw.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').replace(/^@/,'').replace(/\/.*$/,'');
-  if(!id){say('GitHub 아이디를 입력해 주세요.');$('gid').focus();return}
-  if(!/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(id)){say('GitHub 아이디는 영문, 숫자, 하이픈으로만 이루어집니다.');$('gid').focus();return}
-  if(busy)return;busy=true;$('go').disabled=true;say(`${id}의 ${YEAR}년 기록을 찾는 중입니다.`);
+  if(!id){say('needId');$('gid').focus();return}
+  if(!/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(id)){say('badId');$('gid').focus();return}
+  if(busy)return;busy=true;$('go').disabled=true;say('loading',id,YEAR);
   try{
     const d=await load(id,p=>$('go').textContent=Math.round(p*100)+'%');
-    if(!d.total&&!d.prTotal&&!d.repoTotal)say(`${id}의 ${YEAR}년 공개 기록을 찾지 못했습니다. 비공개 활동은 볼 수 없습니다.`);
-    else{open(d);say('공개 저장소 기록만 사용합니다.')}
+    if(!d.total&&!d.prTotal&&!d.repoTotal)say('empty',id,YEAR);
+    else{open(d);say('publicOnly')}
   }catch(e){
-    if(e.say)say(e.say);
-    else if(e instanceof TypeError)say('GitHub에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
-    else{console.error(e);say('기록을 정리하다가 문제가 생겼습니다. 다시 시도해 주세요.')}
+    if(e.say)say(...e.say);
+    else if(e instanceof TypeError)say('offline');
+    else{console.error(e);say('broken')}
   }
-  busy=false;$('go').disabled=false;$('go').textContent='리캡 보기';
+  busy=false;$('go').disabled=false;$('go').textContent=t('go');
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();start($('gid').value)});
 $('next').addEventListener('click',()=>show(at===A.length-1?0:at+1));
 $('prev').addEventListener('click',()=>show(at-1));
-$('play').addEventListener('click',()=>{auto=!auto;if(seg&&seg.playState!=='finished'){auto?seg.play():seg.pause();$('play').textContent=auto?'멈춤':'재생'}else tick()});
+$('play').addEventListener('click',()=>{auto=!auto;if(seg&&seg.playState!=='finished'){auto?seg.play():seg.pause();$('play').textContent=t(auto?'pause':'play')}else tick()});
 $('exit').addEventListener('click',close);
 let sx=null;
 $('stage').addEventListener('pointerdown',e=>{sx=e.target.closest('button')?null:e.clientX});

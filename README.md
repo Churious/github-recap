@@ -4,6 +4,15 @@ GitHub 아이디를 넣으면 한 해를 돌아보는 연말 리캡입니다. �
 
 - 공개 저장소 기록만 사용하고, 브라우저가 GitHub 검색 API를 직접 호출합니다. 따로 수집하는 정보는 없습니다.
 - 주소 뒤에 `#아이디`를 붙이면 그 사람의 리캡이 바로 열립니다.
+- 한국어와 영어를 지원합니다. 브라우저 언어를 따르고, 버튼이나 `?lang=ko`, `?lang=en`으로 바꿀 수 있습니다. 언어를 더하려면 `index.html`의 `I18N`에 한 벌을 추가하면 됩니다.
 - 로그인 없는 검색 한도 때문에 같은 네트워크에서는 1분에 한 명 정도 볼 수 있습니다.
 
 빌드 없이 `index.html` 하나로 동작합니다.
+
+## English
+
+A calm year-in-review for GitHub. Enter a username to see quizzes, the busiest day replayed, small awards and a developer type, then save it as an image.
+
+- Uses public activity only. The browser calls the GitHub search API directly and nothing is collected.
+- Add `#username` to the address to open that person's recap.
+- Unauthenticated search limits allow about one recap per minute on the same network.
