@@ -50,6 +50,12 @@ h2{font-size:17px;font-weight:500;color:var(--sub);line-height:1.5}
 .hush{position:relative;height:44px;border-radius:12px;background:var(--g1)}.hush i{position:absolute;top:0;bottom:0;background:var(--soft);border-block:1px dashed var(--line);transform-origin:left}.hush b{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px;background:var(--sub)}.hush .back{background:var(--g3)}
 .line{position:relative;display:grid;gap:14px;padding-left:22px}.line::before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:2px;background:var(--line)}.line>div{position:relative;display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:16px;line-height:1.45;transition:opacity .5s,transform .5s}.line>div::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--g3)}.line time{color:var(--sub);font-variant-numeric:tabular-nums}.line span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.line .rest{display:block;color:var(--sub);font-size:15px}.line .rest::before{background:var(--bg);border:2px solid var(--sub)}.line .off{opacity:0;transform:translateY(10px)}
 .then q{display:block;quotes:none;font-size:18px;font-weight:550;line-height:1.45;margin:4px 0 8px}.prize strong{display:block;font-weight:650;font-size:17px}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.repo{overflow-wrap:anywhere}.repos{display:grid;gap:8px}.r{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-radius:12px;padding:9px 16px;background:var(--soft);color:inherit;text-decoration:none}.r strong{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r small{flex:none;font-size:14px;color:var(--sub)}
+.face{display:block;border-radius:50%;margin-bottom:18px;background:var(--soft);box-shadow:0 0 0 1px var(--line)}.face.s{width:56px;height:56px;margin-bottom:12px}.lng{color:var(--sub);font-size:15px;margin-top:6px}
+.frame{display:block;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--soft);color:inherit;text-decoration:none;margin-bottom:4px}.frame img{display:block;width:100%;max-height:min(44vh,380px);object-fit:cover;object-position:top}.doc{display:grid;gap:8px;padding:22px 24px;font-size:16px}.doc strong{font-size:22px;font-weight:650;line-height:1.35}.doc>span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub)}
+.codes{display:grid;gap:12px}.code{display:block;background:var(--soft);border-radius:14px;padding:12px 0 12px;color:inherit;text-decoration:none;overflow:hidden}.code .cut{display:block;padding:0 16px 8px;font-size:14px;color:var(--sub)}.code .cut b{color:var(--ink);font-weight:600;margin-right:6px}.code code{display:block;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding","Noto Sans Mono CJK KR",monospace;letter-spacing:0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.code i{display:block;font-style:normal;white-space:pre;overflow:hidden}.code s{display:inline-block;width:40px;padding-right:12px;text-align:right;text-decoration:none;color:var(--sub);opacity:.6;user-select:none}.code em{font-style:normal}.code .tc{color:var(--sub)}.code .ts{color:var(--g3)}.code .tk{font-weight:700}a.code:hover .cut,a.frame:hover{text-decoration:underline}a.code:focus-visible,a.frame:focus-visible{outline:2px solid var(--g3);outline-offset:2px}
+a.r:hover strong{text-decoration:underline;text-underline-offset:3px}a.r:focus-visible{outline:2px solid var(--g3);outline-offset:2px}.repos .cap{margin-top:0;padding-inline:16px}
 .month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-variant-numeric:tabular-nums;max-width:420px}.month small{font-size:13px;color:var(--sub)}.month span{line-height:clamp(34px,5.4vh,46px);border-radius:12px;color:var(--sub);font-size:15px}.month .on{background:var(--g3);color:var(--on);font-weight:650}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--sub);flex:none}dd{font-size:19px;font-weight:600;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #share{display:block;width:100%;height:50px;margin-top:18px;border-radius:12px;background:var(--g3);color:var(--on);font-weight:600}
@@ -62,9 +68,10 @@ dialog{margin:auto;border:0;border-radius:20px;background:var(--bg);color:var(--
 .note{font-size:13px;line-height:1.5;color:var(--sub);margin-top:14px}
 .t .note{max-width:30em}
 @media(min-aspect-ratio:1/1) and (min-width:760px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;column-gap:72px;padding-inline:max(24px,4vw)}}
-@media(max-height:680px),(max-height:780px) and (max-width:600px){.wrap{padding-top:62px;padding-bottom:78px;gap:18px}.list{gap:5px}.list>div{padding-block:6px}.types div{padding-block:7px}dl div{padding-block:3px}#share{height:44px;margin-top:8px}.g .note{margin-top:6px;line-height:1.35}.bars{height:160px}.line{gap:7px}.line>div{font-size:15px}.line span{-webkit-line-clamp:1}.opts button{min-height:46px}.after{margin-top:12px}.after .lang{gap:2px}.say{min-height:0}.pair>div{padding:8px 14px!important}.then q{font-size:16px;margin:0 0 2px}.hush{height:26px}.month span{line-height:30px}.cap{margin-top:8px}.lang{gap:6px}.big{font-size:56px}}
+@media(max-height:680px),(max-height:780px) and (max-width:600px){.wrap{padding-top:62px;padding-bottom:78px;gap:18px}.list,.repos{gap:5px}.list>div{padding-block:6px}.r{padding:4px 14px}.r strong{font-size:15px}.frame{margin-bottom:0}.frame img{max-height:27vh}.doc{padding:14px 16px;gap:4px}.doc>span{-webkit-line-clamp:3}.lng{display:none}.desc{-webkit-line-clamp:2}.codes{gap:8px}.code{padding:8px 0}.code .cut{padding-bottom:4px}.code code{font-size:12px;line-height:1.5}.face{width:72px;height:72px;margin-bottom:10px}.face.s{display:none}.types div{padding-block:7px}dl div{padding-block:3px}#share{height:44px;margin-top:8px}.g .note{margin-top:6px;line-height:1.35}.bars{height:160px}.line{gap:7px}.line>div{font-size:15px}.line span{-webkit-line-clamp:1}.opts button{min-height:46px}.after{margin-top:12px}.after .lang{gap:2px}.say{min-height:0}.pair>div{padding:8px 14px!important}.then q{font-size:16px;margin:0 0 2px}.hush{height:26px}.month span{line-height:30px}.cap{margin-top:8px}.lang{gap:6px}.big{font-size:56px}}
 .t .cal{max-width:420px}
-@media(max-aspect-ratio:1/1) and (min-width:600px){.prize{grid-template-columns:1fr 1fr}.wrap dl div{padding-block:7px}}
+@media(max-aspect-ratio:1/1) and (min-width:600px){.prize{grid-template-columns:1fr 1fr}.wrap dl div{padding-block:7px}.frame img{max-height:25vh}.code code{line-height:1.45}.code{padding-block:8px}.face.s{display:none}}
+@media(max-height:840px) and (max-aspect-ratio:1/1){.code i:nth-child(n+8){display:none}}@media(max-height:680px){.code i:nth-child(n+6){display:none}}@media all{.codes.one i{display:block!important}}
 @media(max-height:680px),(max-height:780px) and (max-width:600px){.prize .cut,.t .cal{display:none}.prize small{font-size:13px}.prize strong{font-size:15px}}
 #stage{height:100%}
 #deck .top{justify-content:flex-start}#seg{flex:1;display:flex;gap:4px;margin-right:8px}#seg i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}#seg u{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}#seg .done u{transform:none}
@@ -76,7 +83,7 @@ dialog{margin:auto;border:0;border-radius:20px;background:var(--bg);color:var(--
  .bars u{animation:up .8s calc(.35s + var(--i)*35ms) cubic-bezier(.2,.8,.2,1) backwards}.bars em{animation:fade .4s calc(.8s + var(--i)*35ms) backwards}
  .split i,.lang u{animation:side .8s calc(.4s + var(--i)*70ms) cubic-bezier(.2,.8,.2,1) backwards}
  .hush i{animation:side 1.2s .4s cubic-bezier(.4,0,.2,1) backwards}.hush .back{animation:fade .4s 1.5s backwards}.month .on{animation:pop .5s 1s cubic-bezier(.2,1.5,.4,1) backwards}
- .list>div{animation:in .5s calc(.3s + var(--i)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
+ .code i{animation:fade .35s calc(.4s + var(--i)*90ms) backwards}.list>div,.r{animation:in .5s calc(.3s + var(--i)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
  .name{animation-duration:.9s!important}
 }
 @keyframes pop{from{transform:scale(0)}}@keyframes in{from{opacity:0;transform:translateY(28px)}}@keyframes fade{from{opacity:0}}@keyframes up{from{transform:scaleY(0)}}@keyframes side{from{transform:scaleX(0)}}
@@ -103,13 +110,14 @@ ko:{
   calLabel:y=>`${y}년 날짜별 커밋`,cover:'GitHub 리캡',whose:(id,y)=>`${id}의<br>${y}년`,whoseLine:(id,y)=>`${id}의 ${y}년`,coverText:'숫자보다 습관과 장면을 모았습니다.',calCut:n=>`최근 커밋 ${n}개만 표시`,calHint:'진할수록 커밋이 많은 날',
   dayQ:'가장 자주 커밋한<br>요일은?',dayA:(p,d,cut)=>`${cut?`최근 커밋 ${cut}개 중 `:''}${p}%가 ${d}에 나왔습니다.`,
   gapH:'가장 오래 조용했던 시간',gapUnit:'일',gap:(a,b,r)=>`${a} 이후 공개 커밋이 멈췄다가, ${b}에 ${r} 저장소에서 다시 시작됐습니다.`,gapLast:'쉬기 전 마지막 커밋',gapFirst:'돌아온 첫 커밋',
+  mainH:'올해의 대표 저장소',mainText:d=>`올해 ${d}일을 여기서 보냈습니다.`,shotOf:n=>`${n} 화면`,codeH:'올해 처음, 그리고 마지막으로 쓴 코드',codeBig:'여기에서<br>여기까지',codeText:n=>`두 코드 사이에는 ${n}일이 있습니다.`,codeOne:'올해 남긴 코드',codeBigOne:'직접 쓴<br>한 조각입니다',codeTextOne:d=>`${d}에 커밋한 코드입니다.`,role:{star:'올해의 주인공',long:'가장 오래 함께한 곳',burst:'짧고 굵게 몰아친 곳',late:'연말을 함께한 곳',visit:'틈틈이 들른 곳'},roleMonth:m=>`${m}월을 함께한 곳`,
   dayH:'올해의 하루를 다시 봅니다',dayText:(d,t,len,r,n)=>`${d} ${t}부터 ${len} 동안, ${r}에 커밋 ${n}개를 쏟아냈습니다.`,rest:t=>`${t} 쉼`,
   wordQ:'커밋 메시지를<br>가장 많이 연 단어는?',wordA:(n,w,cut)=>`${cut?`최근 커밋 ${cut}개 중 `:''}${n}개가 “${w}” 하고 말문을 열었습니다.`,
   growH:'연초의 나, 연말의 나',grow:{better:'메시지가<br>꼼꼼해졌습니다',more:'할 말이<br>많아졌습니다',less:'말수가<br>줄었습니다',same:'한결같은<br>한 해였습니다'},growText:n=>`올해 처음과 마지막 커밋 ${n}개씩을 비교했습니다.`,early:'연초',lateYear:'연말',growStat:(l,n,f)=>`평균 ${l}자, 형식을 갖춘 메시지 ${n}개 중 ${f}개`,
   prizeH:(id,y)=>`${y} ${id} 시상식`,prize:'수상자는 모두<br>본인입니다',
   typeWait:'언제, 어떻게 커밋했는지 살펴봤습니다',typeIs:'당신의 유형은',
   nextH:y=>`${y}년 첫 커밋 예측`,nextDay:(d,w,h)=>`1월 ${d}일<br>${w} ${h?`${h<6?'새벽':h<12?'아침':h<18?'오후':'밤'} ${h%12||12}시`:'자정'}`,nextText:'올해 가장 자주 커밋한 요일과 시간으로 찍어 봤습니다. 재미로 보는 예측입니다.',
-  row:{dow:'나의 요일',hot:'가장 뜨거웠던 날',gap:'가장 긴 휴식',word:'커밋을 여는 말',award:'대표 수상',commits:'공개 커밋',repos:'새 저장소'},count:n=>n+'개',nDays:n=>n+'일',
+  row:{main:'대표 저장소',dow:'나의 요일',hot:'가장 뜨거웠던 날',gap:'가장 긴 휴식',word:'커밋을 여는 말',award:'대표 수상',commits:'공개 커밋',repos:'새 저장소'},count:n=>n+'개',nDays:n=>n+'일',
   share:'공유하기',basis:(c,p,r,d)=>`공개 커밋 ${c}개, 공개 PR ${p}개, 새 저장소 ${r}개를 바탕으로 했습니다. 기본 브랜치에서 검색된 기록만, ${d}까지, 한국 시간 기준입니다.`,basisCut:n=>` 세부 내용은 최근 커밋 ${n}개에서 뽑았습니다.`,partial:' GitHub 검색이 일부만 응답해 빠진 기록이 있을 수 있습니다.',
   shotAlt:'공유 이미지 미리보기',shapeLabel:'이미지 모양',tall:'세로',wide:'가로',save:'이미지 저장',copy:'문구 복사',shareText:(id,y,n)=>`${id}의 ${y}년 GitHub 유형은 “${n}”`,
   saved:'이미지를 저장했습니다.',byHand:'미리보기 이미지를 길게 누르거나 오른쪽 클릭해 저장해 주세요.',cantSave:'이 화면에서는 바로 저장할 수 없습니다.',saveNo:'저장을 취소했습니다.',saveWait:'저장 확인 창이 이미 열려 있습니다. 잠시 뒤에 다시 눌러 주세요.',saveFail:'저장하지 못했습니다.',
@@ -134,13 +142,14 @@ en:{
   calLabel:y=>`Commits by day in ${y}`,cover:'GitHub recap',whose:(id,y)=>`${id}’s<br>${y}`,whoseLine:(id,y)=>`${id}’s ${y}`,coverText:'Fewer numbers, more habits and moments.',calCut:n=>`Latest ${n} commits only`,calHint:'Darker means more commits',
   dayQ:'Which day did you<br>commit most?',dayA:(p,d,cut)=>`${p}% of ${cut?`your latest ${cut}`:'them'} were on ${d}s.`,
   gapH:'Your longest quiet spell',gapUnit:' days',gap:(a,b,r)=>`Public commits stopped after ${a}, then picked up again on ${b} in ${r}.`,gapLast:'Last commit before the break',gapFirst:'First commit back',
+  mainH:'Your repository of the year',mainText:d=>`You spent ${I18N.en.unit(d,'day')} here this year.`,shotOf:n=>`Screenshot of ${n}`,codeH:'Your first and last code of the year',codeBig:'From here<br>to here',codeText:n=>`${I18N.en.unit(n,'day')} between the two.`,codeOne:'Code you left this year',codeBigOne:'A piece of<br>your own',codeTextOne:d=>`Committed on ${d}.`,role:{star:'The main character',long:'The longest companion',burst:'The short, intense one',late:'The year-end company',visit:'The one you kept revisiting'},roleMonth:m=>`Your ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} companion`,
   dayH:'Replaying your day of the year',dayText:(d,t,len,r,n)=>`Starting ${d} at ${t}, you poured ${n} commits into ${r} over ${len}.`,rest:t=>`${t} off`,
   wordQ:'Which word opened<br>most commit messages?',wordA:(n,w,cut)=>`${n} of your ${cut?`latest ${cut} commits`:'commits'} started with “${w}”.`,
   growH:'Early you, late you',grow:{better:'Your messages<br>got neater',more:'You had<br>more to say',less:'You used<br>fewer words',same:'Steady<br>all year'},growText:n=>`Comparing your first and last ${n} commits of the year.`,early:'Early in the year',lateYear:'Late in the year',growStat:(l,n,f)=>`${l} characters on average, ${f} of ${n} in conventional format`,
   prizeH:(id,y)=>`The ${y} ${id} Awards`,prize:'Every winner<br>is you',
   typeWait:'We looked at when and how you commit',typeIs:'Your type is',
   nextH:y=>`Your first commit of ${y}`,nextDay:(d,w,h)=>`${w}, Jan ${d}<br>${h?`${h%12||12} ${h<12?'AM':'PM'}`:'midnight'}`,nextText:'A guess from the day and hour you committed most this year. Just for fun.',
-  row:{dow:'Top day',hot:'Busiest day',gap:'Longest break',word:'Favorite opener',award:'Top award',commits:'Public commits',repos:'New repositories'},count:n=>n,nDays:n=>I18N.en.unit(n,'day'),
+  row:{main:'Main repository',dow:'Top day',hot:'Busiest day',gap:'Longest break',word:'Favorite opener',award:'Top award',commits:'Public commits',repos:'New repositories'},count:n=>n,nDays:n=>I18N.en.unit(n,'day'),
   share:'Share',basis:(c,p,r,d)=>`Public commits: ${c}, PRs: ${p}, new repositories: ${r}. Default branches only, from GitHub search through ${d}, Korea time.`,basisCut:n=>` Details come from the latest ${n} commits.`,partial:' GitHub search returned partial results, so some activity may be missing.',
   shotAlt:'Preview of the share image',shapeLabel:'Image shape',tall:'Tall',wide:'Wide',save:'Save image',copy:'Copy text',shareText:(id,y,n)=>`${id}’s ${y} GitHub type: “${n}”`,
   saved:'Image saved.',byHand:'Press and hold or right-click the preview to save it.',cantSave:'This view can’t save files directly.',saveNo:'Save canceled.',saveWait:'A save prompt is already open. Try again in a moment.',saveFail:'Couldn’t save the image.',
@@ -209,12 +218,41 @@ async function load(id,step){
   for(let n=2;n<=Math.min(2,Math.ceil(p.total_count/100));n++)more.push([p,pq(n)]);
   all+=more.length;
   await Promise.all(more.map(async([to,q])=>{const got=(await get(q)).items;to.items=to.items.concat(got)}));
-  const T=s=>Math.floor(Date.parse(s)/1e3);
-  return{id:c.items[0]?.author?.login||id,year:y,day:Math.floor(Date.now()/1e3),total:c.total_count,prTotal:p.total_count,repoTotal:r.total_count,
+  const T=s=>Math.floor(Date.parse(s)/1e3),row=x=>[T(x.commit.author.date),x.repository.name,x.commit.message.split('\n')[0],x.parents.length>1?1:0,x.sha],C=c.items.map(row).sort((a,b)=>a[0]-b[0]);
+  let old=[];if(c.total_count>C.length)old=(await get(cq(1).replace('order=desc','order=asc').replace('per_page=100','per_page=10')).catch(()=>({items:[]}))).items; // 최근 500개보다 앞선 올해 첫 커밋
+  const info=Object.fromEntries([...c.items,...old].map(x=>[x.repository.name,[x.repository.full_name,x.repository.description||'']]).reverse()),star=info[tally(C,x=>x[1])[0]?.[0]]?.[0],face=c.items.find(x=>x.author)?.author.avatar_url||p.items[0]?.user?.avatar_url||r.items[0]?.owner?.avatar_url;
+  const avatar=face&&face+(face.includes('?')?'&':'?')+'s=240',first=old.length?old.map(row):c.total_count>C.length?[]:C;
+  const [shot,a,b]=await Promise.all([star?findShot(star):null,findCode(first,info),findCode([...C].reverse(),info),avatar&&picture(avatar)]);
+  return{avatar,shot,code:[a,b],id:c.items[0]?.author?.login||id,year:y,day:Math.floor(Date.now()/1e3),total:c.total_count,prTotal:p.total_count,repoTotal:r.total_count,
     partial:c.incomplete_results||p.incomplete_results||r.incomplete_results,
-    commits:c.items.map(x=>[T(x.commit.author.date),x.repository.name,x.commit.message.split('\n')[0],x.parents.length>1?1:0]).sort((a,b)=>a[0]-b[0]),
+    commits:C,
     prs:p.items.map(x=>[T(x.created_at),x.pull_request?.merged_at?T(x.pull_request.merged_at):0,x.repository_url.split('/').pop(),x.title]).sort((a,b)=>a[0]-b[0]),
-    repos:r.items.map(x=>[x.name,x.language||''])};
+    repos:r.items.map(x=>[x.name,x.language||'']),info};
+}
+
+/* ---------- 진짜 내 것: 프로필 사진, 저장소 화면, 실제 코드 ---------- */
+const CODE=/\.(m?[jt]sx?|py|sh|bash|zsh|go|rs|java|kt|swift|c|h|cc|cpp|hpp|cs|php|rb|dart|tf|hcl|sql|vue|svelte|lua|scala|ex|exs|hs|zig|ps1|r|jl|css|scss|html|ya?ml|toml)$|(^|\/)(Dockerfile|Makefile)$/i,JUNK=/(^|\/)(dist|build|vendor|node_modules|public\/build)\/|\.min\.|lock|generated|\.d\.ts$/i;
+function snip(files){ // 추가한 줄이 가장 많은 파일에서 이어진 아홉 줄을 고릅니다
+  let best;for(const f of files||[]){if(!f.patch||!CODE.test(f.filename)||JUNK.test(f.filename))continue;
+    let no=0,run=null;for(const l of f.patch.split('\n')){const h=l.match(/^@@ -\S+ \+(\d+)/);if(h){no=+h[1];run=null;continue}
+      if(l[0]==='+'){if(!run){run={file:f.filename,start:no,lines:[]};}run.lines.push(l.slice(1).replace(/\t/g,'  ').replace(/\s+$/,''));no++;if(!best||run.lines.length>best.lines.length)best=run}else{run=null;if(l[0]!=='-'&&l[0]!=='\\')no++}}}
+  if(!best)return null;let {file,start,lines}=best,k=0;while(k<lines.length-4&&/^\s*$|^\s*(import\b|from\b|#!|package\b|using\b|#include|<!doctype|["']use )/i.test(lines[k]))k++;
+  lines=lines.slice(k,k+9);while(lines.length&&!lines[lines.length-1].trim())lines.pop();if(lines.filter(x=>x.trim()).length<2)return null;
+  const pad=Math.min(...lines.filter(x=>x.trim()).map(x=>x.match(/^ */)[0].length));return{file,start:start+k,lines:lines.map(x=>x.slice(pad,pad+160))};
+}
+async function findCode(list,info,left=4){ // 병합이 아닌 커밋을 차례로 열어 코드가 있는 첫 커밋을 찾습니다
+  for(const c of list){const full=info[c[1]]?.[0];if(c[3]||!c[4]||!full||left--<1)continue;
+    try{const r=await fetch(`https://api.github.com/repos/${full}/commits/${c[4]}`,{signal:AbortSignal.timeout(6000)});if(r.status===403||r.status===429)return null;if(!r.ok)continue;const s=snip((await r.json()).files);if(s)return{...s,t:c[0],repo:c[1],msg:c[2],full,sha:c[4]}}catch{return null}}
+  return null;
+}
+const picture=src=>new Promise(ok=>{const i=new Image;i.crossOrigin='anonymous';const end=setTimeout(()=>ok(null),7000);i.onload=()=>{clearTimeout(end);ok(i)};i.onerror=()=>{clearTimeout(end);ok(null)};i.src=src});
+async function findShot(full){ // README에 넣은 첫 화면 이미지를 찾고, 없으면 README 첫 문단을 씁니다
+  let md;for(const f of['README.md','readme.md'])try{const r=await fetch(`https://raw.githubusercontent.com/${full}/HEAD/${f}`,{signal:AbortSignal.timeout(6000)});if(r.ok){md=await r.text();break}}catch{break}
+  if(!md)return null;
+  const L=[...md.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img[^>]*?\ssrc=["']([^"']+)/gi)].map(m=>m[1]||m[2]).filter(u=>!/badge|shields\.io|\.svg|icon|logo/i.test(u)).map(u=>/^https?:/i.test(u)?u.replace(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\//i,'https://raw.githubusercontent.com/$1/').replace(/\?raw=true$/,''):`https://raw.githubusercontent.com/${full}/HEAD/${u.replace(/^(\.?\/)+/,'')}`).filter(u=>/^https:\/\/([\w-]+\.githubusercontent\.com|github\.com\/user-attachments)\//i.test(u)).slice(0,4);
+  for(const u of L){const i=await picture(u);if(i&&i.naturalWidth>=400&&i.naturalHeight>=200&&i.naturalWidth/i.naturalHeight<3.5&&i.naturalHeight/i.naturalWidth<2.4)return{src:u}}
+  const text=md.replace(/```[\s\S]*?```|<!--[\s\S]*?-->/g,'').replace(/<[^>]+>/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_`]/g,''),h=text.match(/^#\s+(.+)$/m)?.[1]?.trim(),p=text.split(/\n\s*\n/).map(x=>x.replace(/\s+/g,' ').trim()).find(x=>x.length>=30&&!/^(#|[-|>*]|\d+\.)/.test(x));
+  return p?{h:h||'',p:[...p].slice(0,260).join('')}:null;
 }
 
 /* ---------- 통계 ---------- */
@@ -285,6 +323,9 @@ function story(d,s){
       o.scene={L:[...at].sort((a,b)=>a-b).map(i=>({t:R[i][0],m:R[i][1],rest:i===rest&&i&&R[i][0]-R[i-1][0]>=7200?R[i][0]-R[i-1][0]:0}))}}}
   if(!s.cut&&N.length>=20&&N[N.length-1][0]-N[0][0]>60*86400){const n=Math.min(20,N.length>>1),f=a=>({len:Math.round(a.reduce((x,c)=>x+[...c[2]].length,0)/a.length),fmt:a.filter(c=>/^[a-z]+(\([^)]*\))?!?: /.test(c[2])).length,n:a.length}),pickMsg=a=>[...a].sort((x,y)=>x[2].length-y[2].length)[a.length>>1];
     const a=N.slice(0,n),b=N.slice(-n);o.grow={a:{...f(a),m:pickMsg(a)},b:{...f(b),m:pickMsg(b)}}}
+  // 올해의 대표 저장소: 커밋이 많은 순으로 넷까지 고르고, 다녀간 모습에 맞는 역할을 하나씩 붙입니다
+  const L=tally(C,c=>c[1]).slice(0,4).map(([name,n])=>{const X=C.filter(c=>c[1]===name),v=Array(12).fill(0);X.forEach(c=>v[kst(c[0]).getUTCMonth()]++);return{name,n,v,days:new Set(X.map(c=>day(c[0]))).size,span:day(X[X.length-1][0])-day(X[0][0]),end:X[X.length-1][0],full:d.info?.[name]?.[0],desc:d.info?.[name]?.[1]||'',lang:d.repos.find(x=>x[0]===name)?.[1]||''}});
+  if(L.length>=2){const rest=L.slice(1),give=(k,f)=>{const x=rest.filter(x=>!x.role).sort((a,b)=>f(b)-f(a))[0];if(x&&f(x)>0)x.role=k};L[0].role='star';give('long',x=>x.span>=60?x.span:0);give('burst',x=>x.n>=5&&x.days<=3?x.n/x.days:0);give('late',x=>x.span<60&&x.end>C[C.length-1][0]-45*86400?x.end:0);L.forEach(x=>{if(!x.role){const m=x.v.indexOf(Math.max(...x.v));x.v.filter(Boolean).length>2?x.role='visit':(x.role='month',x.m=m)}});o.main=L}
   // 시상식
   const W=[],win=(k,a,x)=>{const [n,f]=t('award')[k];W.push([n,f(a),x])};
   if(s.undo)win('undo',durT(s.undo.s),tidy(s.undo.f[3]));
@@ -300,21 +341,33 @@ function story(d,s){
   if(o.dow){const h=Array(24).fill(0);C.forEach(c=>{if(wd(c[0])===o.dow.i)h[kst(c[0]).getUTCHours()]++});const hr=h.indexOf(Math.max(...h));let t=Date.UTC(d.year+1,0,1);while((new Date(t).getUTCDay()+6)%7!==o.dow.i)t+=864e5;o.next={d:new Date(t).getUTCDate(),dow:o.dow.i,hr}}
   return o;
 }
+// 코드에서 주석, 문자열, 예약어만 가볍게 구분합니다
+function paint(line,file){
+  const hash=/\.(py|sh|bash|zsh|rb|ya?ml|toml|tf|hcl|r|ps1|ex|exs|jl)$|Dockerfile|Makefile/i.test(file),re=new RegExp((hash?'(#.*$)':'(\\/\\/.*$|\\/\\*.*?(?:\\*\\/|$)|<!--.*)')+'|("(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'|`(?:\\\\.|[^`\\\\])*`)|\\b(const|let|var|function|return|if|else|for|while|class|import|from|export|default|def|async|await|new|try|catch|func|fn|pub|struct|type|interface|public|private|static|void|package|case|esac|in|then|fi|do|done|set|trap|resource|SELECT|FROM|WHERE)\\b','g');
+  let o='',p=0;for(const m of line.matchAll(re)){o+=esc(line.slice(p,m.index))+`<em class="${m[1]?'tc':m[2]?'ts':'tk'}">${esc(m[0])}</em>`;p=m.index+m[0].length}return o+esc(line.slice(p));
+}
 const x0=(R,i)=>i?R[i][0]-R[i-1][0]:0;
 const quiz=(q,opt,ans,say,rows)=>({h:`<section class="wrap"><div class="t"><h2>${t('guess')}</h2><div class="big name q">${q}</div><p class="say" aria-live="polite"></p></div><div class="g"><div class="opts">${opt.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div class="after" hidden>${rows}</div></div></section>`,quiz:{ans,say}});
 const rowsOf=(L,top)=>{const m=Math.max(...L.map(x=>x[1]),1);return `<div class="lang">${L.map(([l,n],i)=>`<div class="${n===top?'peak':''}" style="--i:${i}"><span>${esc(l)}</span><u style="width:${n/m*100}%"></u><span>${n}</span></div>`).join('')}</div>`};
 function cards(d){
   const s=stats(d),o=story(d,s),id=esc(d.id),A=[],cal=`<div class="cal" role="img" aria-label="${t('calLabel',d.year)}">${calendar(d)}</div>`,few=s.cut&&num(d.commits.length),yr=t('months'),dn=k=>t('weekday',k);
-  A.push(card(`<h2>${t('cover')}</h2><div class="big name" style="overflow-wrap:anywhere">${t('whose',id,d.year)}</div><p>${t('coverText')}</p>`,`<div>${cal}<div class="cap"><span>${yr[0]}</span><span>${s.cut?t('calCut',few):t('calHint')}</span><span>${yr[1]}</span></div></div>`));
+  const face=d.avatar?`<img class="face" src="${esc(d.avatar)}" alt="" width="104" height="104">`:'';
+  A.push(card(`${face}<h2>${t('cover')}</h2><div class="big name" style="overflow-wrap:anywhere">${t('whose',id,d.year)}</div><p>${t('coverText')}</p>`,`<div>${cal}<div class="cap"><span>${yr[0]}</span><span>${s.cut?t('calCut',few):t('calHint')}</span><span>${yr[1]}</span></div></div>`));
   if(o.dow){const {v,i,opt}=o.dow,p=Math.round(v[i]/d.commits.length*100);
     A.push(quiz(t('dayQ'),opt.map(dn),opt.indexOf(i),t('dayA',p,dn(i),few),rowsOf(v.map((n,k)=>[dn(k),n]),v[i])));}
   if(o.gap){const g=o.gap,z=Date.UTC(d.year,0,1)/864e5,Y=365,l=(day(g.a[0])-z)/Y*100,w=g.n/Y*100;
     A.push(card(`<h2>${t('gapH')}</h2>${big(g.n,t('gapUnit'))}<p>${t('gap',md(g.a[0]),md(g.b[0]),esc(g.b[1]))}</p>`,`<div><div class="hush"><i style="left:${l}%;width:${w}%"></i><b style="left:${l}%"></b><b style="left:${l+w}%" class="back"></b></div><div class="cap"><span>${yr[0]}</span><span>${yr[1]}</span></div><div class="list pair" style="margin-top:20px"><div style="--i:3"><small>${t('gapLast')}</small>${esc(g.a[2])}</div><div style="--i:6"><small>${t('gapFirst')}</small>${esc(g.b[2])}</div></div></div>`));}
+  if(o.main){const m=o.main[0],R=t('role'),sh=d.shot,out=(x,c,h)=>x.full&&/^[\w.-]+\/[\w.-]+$/.test(x.full)?`<a class="${c}" href="https://github.com/${x.full}" target="_blank" rel="noopener">${h}</a>`:`<div class="${c}">${h}</div>`;
+    const view=sh?.src?`<img src="${esc(sh.src)}" alt="${t('shotOf',esc(m.name))}">`:`<span class="doc"><strong>${esc(sh?.h||m.name)}</strong><span>${esc(sh?.p||m.desc||t('mainText',num(m.days)))}</span></span>`;
+    A.push(card(`<h2>${t('mainH')}</h2><div class="big name repo">${esc(m.name)}</div><p class="desc">${m.desc?esc(m.desc):t('mainText',num(m.days))}</p>${m.lang?`<p class="lng">${esc(m.lang)}</p>`:''}`,`<div class="repos">${sh?out(m,'frame',view):''}${o.main.slice(sh?1:0).map(x=>out(x,'r',`<strong>${esc(x.name)}</strong><small>${x.role==='month'?t('roleMonth',x.m+1):R[x.role]}</small>`)).join('')}</div>`,{hold:10000}));}
   if(o.scene){const r=s.run,L=o.scene.L;
     A.push(card(`<h2>${t('dayH')}</h2><div class="big" id="clock" data-a="${r.a}" data-b="${r.b}">${hm(r.b)}</div><p>${t('dayText',md(r.a),hm(r.a),durT(Math.round((r.b-r.a)/3600)*3600),esc(r.top),num(r.n))}</p>`,`<div class="line">${L.map(x=>`${x.rest?`<div class="rest" data-t="${x.t-1}">${t('rest',durT(Math.round(x.rest/60)*60))}</div>`:''}<div data-t="${x.t}"><time>${hm(x.t)}</time><span>${esc(x.m)}</span></div>`).join('')}</div>`,{scene:1,hold:13500}));}
   if(o.word){const w=o.word;
     A.push(quiz(t('wordQ'),w.opt.map(esc),w.opt.indexOf(w.top),t('wordA',w.n,esc(w.top),few),rowsOf(w.all,w.n)));}
-  if(o.grow){const {a,b}=o.grow,better=b.fmt/b.n-a.fmt/a.n>=.3,side=(w,x,i)=>`<div style="--i:${i}"><small>${w}, ${md(x.m[0])}</small><q>${esc(x.m[2])}</q><small class="num">${t('growStat',x.len,x.n,x.fmt)}</small></div>`;
+  const K=(d.code||[]).filter(Boolean),same=K.length===2&&K[0].sha===K[1].sha;
+  if(K.length){const two=K.length===2&&!same,L=two?K:[K[K.length-1]];
+    A.push(card(`<h2>${t(two?'codeH':'codeOne')}</h2><div class="big name">${t(two?'codeBig':'codeBigOne')}</div><p>${two?t('codeText',Math.max(1,day(L[1].t)-day(L[0].t))):t('codeTextOne',md(L[0].t))}</p>`,`<div class="codes ${two?'':'one'}">${L.map((c,i)=>`<a class="code" href="https://github.com/${esc(c.full)}/commit/${esc(c.sha)}" target="_blank" rel="noopener"><span class="cut"><b>${md(c.t)}</b> ${esc(c.repo)}/${esc(c.file)}</span><code>${c.lines.map((x,k)=>`<i style="--i:${i*10+k}"><s>${c.start+k}</s>${paint(x,c.file)||' '}</i>`).join('')}</code></a>`).join('')}</div>`,{hold:10000}));}
+  else if(o.grow){const {a,b}=o.grow,better=b.fmt/b.n-a.fmt/a.n>=.3,side=(w,x,i)=>`<div style="--i:${i}"><small>${w}, ${md(x.m[0])}</small><q>${esc(x.m[2])}</q><small class="num">${t('growStat',x.len,x.n,x.fmt)}</small></div>`;
     A.push(card(`<h2>${t('growH')}</h2><div class="big name">${t('grow')[better?'better':b.len>a.len*1.3?'more':b.len<a.len*.75?'less':'same']}</div><p>${t('growText',a.n)}</p>`,`<div class="list pair then">${side(t('early'),a,0)}${side(t('lateYear'),b,5)}</div>`));}
   if(o.award)A.push(card(`<h2>${t('prizeH',id,d.year)}</h2><div class="big name">${t('prize')}</div>`,`<div class="list pair prize">${o.award.map(([n,w,x],i)=>`<div style="--i:${i*7}"><small>${n}</small><strong>${w}</strong><small class="cut">${esc(x)}</small></div>`).join('')}</div>`,{hold:10000}));
   if(s.type){const {k,h}=s.type;
@@ -323,10 +376,10 @@ function cards(d){
   if(o.next){const n=o.next;
     A.push(card(`<h2>${t('nextH',d.year+1)}</h2><div class="big name">${t('nextDay',n.d,dn(n.dow),n.hr)}</div><p>${t('nextText')}</p>`,`<div class="month">${t('days').map(x=>`<small>${x}</small>`).join('')}${'<i></i>'.repeat((new Date(Date.UTC(d.year+1,0,1)).getUTCDay()+6)%7)}${Array.from({length:31},(_,i)=>`<span class="${i+1===n.d?'on':''}">${i+1}</span>`).join('')}</div>`));}
   const nm=s.type?TYPE(s.type.k,s.type.h):t('quiet'),st=[],row=t('row');
-  if(o.dow)st.push([row.dow,dn(o.dow.i)]);if(o.hot)st.push([row.hot,o.hot]);if(o.gap)st.push([row.gap,t('nDays',o.gap.n)]);if(o.word)st.push([row.word,o.word.top]);if(o.award)st.push([row.award,o.award[0][0]]);
+  if(o.main)st.push([row.main,o.main[0].name]);if(o.dow)st.push([row.dow,dn(o.dow.i)]);if(o.hot)st.push([row.hot,o.hot]);if(o.gap)st.push([row.gap,t('nDays',o.gap.n)]);if(o.award)st.push([row.award,o.award[0][0]]);if(o.word)st.push([row.word,o.word.top]);st.splice(5);
   if(st.length<3)st.push([row.commits,t('count',num(d.total))],[row.repos,t('count',num(d.repoTotal))]);
-  A.push(card(`<h2>${t('whoseLine',id,d.year)}</h2><div class="big name"><span>${nm[0]}</span><br>${nm[1]}</div>${cal}`,`<div><dl>${st.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><button type="button" id="share">${t('share')}</button><p class="note">${t('basis',num(d.total),num(d.prTotal),num(d.repoTotal),md(d.day))}${s.cut?t('basisCut',few):''}${d.partial?t('partial'):''}</p></div>`));
-  pack={id:d.id,year:d.year,name:nm,st,cal:levels(d)};
+  A.push(card(`${face.replace('face','face s')}<h2>${t('whoseLine',id,d.year)}</h2><div class="big name"><span>${nm[0]}</span><br>${nm[1]}</div>${cal}`,`<div><dl>${st.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><button type="button" id="share">${t('share')}</button><p class="note">${t('basis',num(d.total),num(d.prTotal),num(d.repoTotal),md(d.day))}${s.cut?t('basisCut',few):''}${d.partial?t('partial'):''}</p></div>`));
+  pack={id:d.id,year:d.year,name:nm,st,avatar:d.avatar,shot:d.shot?.src,cal:levels(d)};
   return A;
 }
 
@@ -388,16 +441,20 @@ async function draw(){
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   const all=[x.id,x.year,x.name.join(''),t('whoseLine','',''),t('title'),...x.st.flat()].join('');
   await Promise.all([300,400,600,700].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,all).catch(()=>{})));
+  const [face,shot]=await Promise.all([x.avatar&&picture(x.avatar),tall&&x.shot&&picture(x.shot)]);
+  const round=(i,X,Y,w,h,R)=>{const z=Math.max(w/i.naturalWidth,h/i.naturalHeight),a=w/z,b=h/z;g.save();g.beginPath();g.roundRect(X,Y,w,h,R);g.clip();g.drawImage(i,(i.naturalWidth-a)/2,0,a,b,X,Y,w,h);g.restore()};
   const put=(q,X,Y,size,w,col,max=1e4,al='left')=>{g.textAlign=al;g.fillStyle=col;g.letterSpacing=(size>60?-.04:-.015)*size+'px';let s=size;do{g.font=`${w} ${s}px ${F}`}while(g.measureText(q).width>max&&(s-=2)>size*.55);
     if(g.measureText(q).width>max){while(q.length>1&&g.measureText(q+'…').width>max)q=q.slice(0,-1);q+='…'}g.fillText(q,X,Y)};
   const cells=(X,Y,w)=>{const n=Math.ceil(x.cal.length/7),p=w/n,r=p*.82;x.cal.forEach((l,i)=>{if(l<0)return;g.fillStyle=v('g'+l);g.beginPath();g.roundRect(X+(i/7|0)*p,Y+i%7*p,r,r,r*.25);g.fill()});return p*7};
   const rows=(X,Y,w,h,L,a,b)=>L.forEach(([k,q],i)=>{const y=Y+i*h;g.fillStyle=v('line');g.fillRect(X,y,w,2);put(k,X,y+h/2+a*.36,a,400,v('sub'));g.font=`400 ${a}px ${F}`;put(q,X+w,y+h/2+b*.36,b,600,v('ink'),w-g.measureText(k).width-30,'right')});
   g.fillStyle=v('bg');g.fillRect(0,0,W,H);
   if(tall){const m=96,w=W-m*2;
-    put(t('whoseLine',x.id,x.year),m,300,44,500,v('sub'),w);put(x.name[0],m,450,136,300,v('ink'),w);put(x.name[1],m,610,136,700,v('ink'),w);
-    const h=cells(m,730,w);rows(m,730+h+96,w,118,x.st.slice(0,5),36,42);put(t('title'),m,H-120,34,500,v('sub'));
+    const u=shot?-90:0;if(face){round(face,m,shot?150:190,104,104,52);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.arc(m+52,(shot?150:190)+52,52,0,7);g.stroke()}
+    put(t('whoseLine',x.id,x.year),face?m+132:m,(shot?216:256),44,500,v('sub'),w-(face?132:0));put(x.name[0],m,470+u,136,300,v('ink'),w);put(x.name[1],m,630+u,136,700,v('ink'),w);
+    let y=750;if(shot){const h=Math.min(560,Math.max(420,w*shot.naturalHeight/shot.naturalWidth));round(shot,m,620,w,h,24);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.roundRect(m,620,w,h,24);g.stroke();y=620+h+56}else y+=cells(m,y,w)+96;
+    rows(m,y,w,shot?104:118,x.st.slice(0,5),36,42);put(t('title'),m,H-(shot?80:120),34,500,v('sub'));
   }else{const m=72;
-    put(t('whoseLine',x.id,x.year),m,118,30,500,v('sub'),480);put(x.name[0],m,212,84,300,v('ink'),480);put(x.name[1],m,312,84,700,v('ink'),480);
+    if(face){round(face,m,76,60,60,30);g.strokeStyle=v('line');g.lineWidth=2;g.beginPath();g.arc(m+30,106,30,0,7);g.stroke()}put(t('whoseLine',x.id,x.year),face?m+78:m,117,30,500,v('sub'),face?402:480);put(x.name[0],m,226,84,300,v('ink'),480);put(x.name[1],m,324,84,700,v('ink'),480);
     rows(620,84,W-620-m,62,x.st.slice(0,4),23,27);cells(m,392,W-m*2);put(t('title'),W-m,H-30,20,500,v('sub'),400,'right');
   }
   return new Promise(r=>c.toBlob(r,'image/png'));
@@ -457,7 +514,7 @@ $('prev').addEventListener('click',()=>show(at-1));
 $('play').addEventListener('click',()=>{auto=!auto;if(seg&&seg.playState!=='finished'){auto?seg.play():seg.pause();$('play').textContent=t(auto?'pause':'play')}else tick()});
 $('exit').addEventListener('click',close);
 let sx=null;
-$('stage').addEventListener('pointerdown',e=>{sx=e.target.closest('button')?null:e.clientX});
+$('stage').addEventListener('pointerdown',e=>{sx=e.target.closest('button,a')?null:e.clientX});
 $('stage').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)show(at+(dx<0?1:-1));else if(!A[at].quiz)show(at+(e.clientX<innerWidth*.3?-1:1))});
 $('stage').style.touchAction='pan-y';
 addEventListener('keydown',e=>{if($('deck').hidden||$('sheet').open)return;if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);else if(e.key==='Escape')close()});
