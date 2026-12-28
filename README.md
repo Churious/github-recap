@@ -4,7 +4,7 @@ GitHub 아이디를 넣으면 한 해를 돌아보는 연말 리캡입니다. �
 
 - 공개 저장소 기록만 사용하고, 브라우저가 GitHub API와 저장소 README를 직접 읽습니다. 저장소 화면은 README에 넣은 첫 스크린샷을 씁니다. 따로 수집하는 정보는 없습니다.
 - 주소 뒤에 `#아이디`를 붙이면 그 사람의 리캡이 바로 열립니다.
-- `share/아이디`로 들어가면 마지막 공유 이미지만 볼 수 있습니다. 없는 주소를 받는 `404.html`이 `index.html`로 넘겨주는 방식입니다.
+- `share/아이디`로 들어가면 마지막 카드만 볼 수 있습니다. 없는 주소를 받는 `404.html`이 `index.html`로 넘겨주는 방식입니다.
 - 한국어와 영어를 지원합니다. 브라우저 언어를 따르고, 버튼이나 `?lang=ko`, `?lang=en`으로 바꿀 수 있습니다. 언어를 더하려면 `index.html`의 `I18N`에 한 벌을 추가하면 됩니다.
 - 로그인 없는 검색 한도 때문에 같은 네트워크에서는 1분에 한 명 정도 볼 수 있습니다.
 
@@ -16,5 +16,5 @@ A calm year-in-review for GitHub. Enter a username to see your profile picture, 
 
 - Uses public activity only. The browser reads the GitHub API and repository READMEs directly and nothing is collected.
 - Add `#username` to the address to open that person's recap.
-- `share/username` shows just the final share image. `404.html` hands that address over to `index.html`.
+- `share/username` shows just the final card. `404.html` hands that address over to `index.html`.
 - Unauthenticated search limits allow about one recap per minute on the same network.

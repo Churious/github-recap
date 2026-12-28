@@ -63,7 +63,7 @@ a.r:hover strong{text-decoration:underline;text-underline-offset:3px}a.r:focus-v
 .vows{display:grid;gap:10px}.vows button{display:block;width:100%;padding:14px 22px;border-radius:20px;background:var(--card);box-shadow:var(--lift);text-align:left;transition:background .3s,color .3s,box-shadow .25s,transform .2s}.vows strong{display:block;font-size:18px;font-weight:650;line-height:1.4}.vows small{display:block;font-size:14px;color:var(--sub);transition:color .3s}.vows button:hover{transform:translateY(-2px);box-shadow:var(--lift),0 0 0 2px var(--g3)}.vows [aria-pressed=true],.vows [aria-pressed=true] small{background:var(--g3);color:var(--on)}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--sub);flex:none}dd{font-size:19px;font-weight:600;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #share{display:block;width:100%;height:50px;margin-top:18px;border-radius:99px;background:var(--g3);color:var(--on);font-weight:600}
-#view{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}#card{min-height:0;max-width:min(100%,1080px);max-height:calc(100% - 76px);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 20px 60px #0002;-webkit-touch-callout:default}#vmsg{max-width:26em;text-align:center;color:var(--sub)}#vmsg:empty{display:none}#view div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#view button{height:52px;padding:0 24px;border-radius:99px;font-weight:600;background:var(--card);box-shadow:var(--lift)}#view #full{background:var(--g3);color:var(--on)}
+#view{position:fixed;inset:0;overflow:hidden}#vcard{height:100%}#vcard .wrap{padding-block:32px}#vwait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;color:var(--sub)}#view button{height:50px;padding:0 20px;border-radius:99px;font-weight:600;color:var(--ink);background:var(--card);box-shadow:var(--lift)}#view #full{width:100%;margin-top:18px;background:var(--g3);color:var(--on);box-shadow:none}#view #share{width:auto;margin:0}#view .duo{margin-top:10px}
 dialog{margin:auto;border:0;border-radius:28px;background:var(--bg);color:var(--ink);padding:0;width:min(780px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 24px 80px #0005}dialog::backdrop{background:#0008;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .sh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.shot{height:min(560px,calc(100vh - 32px));display:flex;align-items:center;justify-content:center;padding:32px;background:var(--soft)}.shot img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 16px 48px #0003;-webkit-touch-callout:default}
 .do{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:32px}.do h2{color:var(--ink);font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.3}.do button{height:52px;border-radius:99px;font-weight:600;transition:background .2s,transform .2s,opacity .2s}.do button:active{transform:scale(.97)}.do button:disabled{opacity:.5}.do .act{display:flex;align-items:center;justify-content:center;gap:8px}.act::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/20px no-repeat;mask:var(--ic) center/20px no-repeat}
@@ -96,7 +96,6 @@ dialog{margin:auto;border:0;border-radius:28px;background:var(--bg);color:var(--
  .split i,.lang u{animation:side .8s calc(.4s + var(--i)*70ms) cubic-bezier(.2,.8,.2,1) backwards}
  .lull .mid::before{animation:up 1s .6s cubic-bezier(.4,0,.2,1) backwards}.lull .mid span{animation:fade .5s 1s backwards}.lull .back{animation:in .6s 1.4s cubic-bezier(.2,.7,.2,1) backwards}.vows button{animation:in .5s calc(.3s + var(--i)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
  .opts button{animation:in .5s calc(.35s + var(--k,0)*90ms) cubic-bezier(.2,.7,.2,1) backwards}.opts button:nth-child(2){--k:1}.opts button:nth-child(3){--k:2}.opts button:nth-child(4){--k:3}
- #card{animation:in .7s cubic-bezier(.2,.7,.2,1) backwards}
  #bg i{transition:transform 1.6s cubic-bezier(.3,0,.2,1),opacity .9s}.wins .on strong{animation:slam .7s cubic-bezier(.2,1.5,.4,1) backwards}.wins .on .name,.wins .on p{animation:in .5s cubic-bezier(.2,.7,.2,1) backwards}.hit strong{animation:slam .7s cubic-bezier(.2,1.5,.4,1) backwards}.hit em{animation:in .6s .25s cubic-bezier(.2,.7,.2,1) backwards}
  .code i{animation:fade .35s calc(.4s + var(--i)*90ms) backwards}.list>div,.r{animation:in .5s calc(.3s + var(--i)*90ms) cubic-bezier(.2,.7,.2,1) backwards}
  .name{animation-duration:.9s!important}
@@ -131,7 +130,7 @@ ko:{
   growH:'연초의 나, 연말의 나',grow:{better:'메시지가<br>꼼꼼해졌습니다',more:'할 말이<br>많아졌습니다',less:'말수가<br>줄었습니다',same:'한결같은<br>한 해였습니다'},growText:n=>`올해 처음과 마지막 커밋 ${n}개씩을 비교했습니다.`,early:'연초',lateYear:'연말',growStat:(l,n,f)=>`평균 ${l}자, 형식을 갖춘 메시지 ${n}개 중 ${f}개`,
   prizeH:(id,y)=>`${y} ${id} 시상식`,chars:'자',
   typeWait:'언제, 어떻게 커밋했는지 살펴봤습니다',typeIs:'당신의 유형은',
-  viewLoad:id=>`${id}의 기록으로 이미지를 만드는 중입니다.`,viewFull:'전체 리캡 보기',viewMine:'내 리캡 만들기',send:'공유',vowH:y=>`${y}년의 다짐`,vowQ:'내년엔<br>뭘 바꿔 볼까요?',vowText:'올해 기록에서 뽑았습니다. 하나만 골라 주세요.',vowDone:'마지막 카드와 공유 이미지에 함께 담았습니다.',
+  viewFull:'전체 리캡 보기',viewMine:'내 리캡 만들기',send:'공유',vowH:y=>`${y}년의 다짐`,vowQ:'내년엔<br>뭘 바꿔 볼까요?',vowText:'올해 기록에서 뽑았습니다. 하나만 골라 주세요.',vowDone:'마지막 카드와 공유 이미지에 함께 담았습니다.',
   vow:{gap:n=>[`${n}일보다 짧게 쉬기`,`올해 가장 긴 휴식은 ${n}일이었습니다.`],late:h=>['새벽에는 잠자기',`올해는 새벽 ${h}에도 커밋했습니다.`],rep:n=>['커밋 메시지 다르게 쓰기',`올해 같은 메시지로 ${n} 커밋했습니다.`],undo:a=>['합치기 전에 한 번 더 보기',`올해 ${a} 만에 되돌린 PR이 있습니다.`],main:(m,n)=>[`${m} 계속 키우기`,`올해 커밋 ${n}개가 쌓였습니다.`],repo:n=>['새 저장소 하나 완성하기',`올해 저장소 ${n}개를 새로 만들었습니다.`]},
   row:{main:'대표 저장소',dow:'나의 요일',hot:'가장 뜨거웠던 날',gap:'가장 긴 휴식',word:'커밋을 여는 말',award:'대표 수상',vow:'내년 다짐',commits:'공개 커밋',repos:'새 저장소'},count:n=>n+'개',nDays:n=>n+'일',
   share:'공유하기',basis:(c,p,r,d)=>`공개 커밋 ${c}개, 공개 PR ${p}개, 새 저장소 ${r}개를 바탕으로 했습니다. 기본 브랜치에서 검색된 기록만, ${d}까지, 한국 시간 기준입니다.`,basisCut:n=>` 세부 내용은 최근 커밋 ${n}개에서 뽑았습니다.`,partial:' GitHub 검색이 일부만 응답해 빠진 기록이 있을 수 있습니다.',
@@ -164,7 +163,7 @@ en:{
   growH:'Early you, late you',grow:{better:'Your messages<br>got neater',more:'You had<br>more to say',less:'You used<br>fewer words',same:'Steady<br>all year'},growText:n=>`Comparing your first and last ${n} commits of the year.`,early:'Early in the year',lateYear:'Late in the year',growStat:(l,n,f)=>`${l} characters on average, ${f} of ${n} in conventional format`,
   prizeH:(id,y)=>`The ${y} ${id} Awards`,chars:' chars',
   typeWait:'We looked at when and how you commit',typeIs:'Your type is',
-  viewLoad:id=>`Drawing the image from ${id}’s record.`,viewFull:'See the full recap',viewMine:'Make my own',send:'Share',vowH:y=>`Your ${y} resolution`,vowQ:'What will you<br>change next year?',vowText:'Drawn from this year\'s record. Pick one.',vowDone:'Added to your last card and share image.',
+  viewFull:'See the full recap',viewMine:'Make my own',send:'Share',vowH:y=>`Your ${y} resolution`,vowQ:'What will you<br>change next year?',vowText:'Drawn from this year\'s record. Pick one.',vowDone:'Added to your last card and share image.',
   vow:{gap:n=>[`Rest less than ${n} days`,`Your longest break was ${n} days.`],late:h=>['Sleep at night',`You were still committing at ${h}.`],rep:n=>['Write fresh commit messages',`You used the same message ${n}.`],undo:a=>['Look twice before merging',`You reverted a PR after ${a}.`],main:(m,n)=>[`Keep growing ${m}`,`It got ${n} commits this year.`],repo:n=>['Finish one new repository',`You started ${n} this year.`]},
   row:{main:'Main repository',dow:'Top day',hot:'Busiest day',gap:'Longest break',word:'Favorite opener',award:'Top award',vow:'Next year',commits:'Public commits',repos:'New repositories'},count:n=>n,nDays:n=>I18N.en.unit(n,'day'),
   share:'Share',basis:(c,p,r,d)=>`Public commits: ${c}, PRs: ${p}, new repositories: ${r}. Default branches only, from GitHub search through ${d}, Korea time.`,basisCut:n=>` Details come from the latest ${n} commits.`,partial:' GitHub search returned partial results, so some activity may be missing.',
@@ -198,7 +197,7 @@ set();q.addEventListener('change',set);addEventListener('lang',set);addEventList
 <div id="deck" hidden><div id="stage" aria-live="polite"></div>
 <div class="top"><div id="seg" aria-hidden="true"></div><button class="mode">다크 모드</button><button class="loc">EN</button><button id="play">멈춤</button><button id="exit" data-i18n="close">닫기</button></div>
 <div id="nav"><button id="prev" data-i18n="prev">이전</button><button id="next">다음</button></div></div>
-<main id="view" hidden><img id="card" alt="" hidden><p id="vmsg" role="status"></p><div><button type="button" id="full" data-i18n="viewFull" hidden>전체 리캡 보기</button><button type="button" id="mine" data-i18n="viewMine">내 리캡 만들기</button></div></main>
+<main id="view" hidden><div id="vcard"></div><div id="vwait"><p id="vmsg" role="status"></p><button type="button" class="mine" data-i18n="viewMine">내 리캡 만들기</button></div></main>
 <dialog id="sheet" aria-label="공유하기" data-i18n-label="share"><div class="sh"><div class="shot"><img id="shot" alt="공유 이미지 미리보기" data-i18n-label="shotAlt"></div>
 <div class="do"><h2 data-i18n="share">공유하기</h2><div id="shape" role="group" aria-label="이미지 모양" data-i18n-label="shapeLabel"><button type="button" data-s="tall" aria-pressed="true" data-i18n="tall">세로</button><button type="button" data-s="wide" aria-pressed="false" data-i18n="wide">가로</button></div>
 <button type="button" class="act" id="save" data-i18n="save">이미지 저장</button><div class="duo"><button type="button" class="act" id="send" data-i18n="send">공유</button><button type="button" class="act" id="text" data-i18n="copy">문구 복사</button></div><p id="told" role="status"></p><button type="button" class="act" id="done" data-i18n="close">닫기</button></div></div></dialog>
@@ -501,7 +500,7 @@ async function render(){
   URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('shot').src=url;$('shot').className=shape;$('save').disabled=$('send').disabled=false;
   document.querySelectorAll('#shape button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===shape));
 }
-// 웹에 올려 두었을 때만 주소를 붙입니다. /share/아이디는 이미지를, #아이디는 전체 리캡을 바로 보여줍니다
+// 웹에 올려 두었을 때만 주소를 붙입니다. /share/아이디는 마지막 카드를, #아이디는 전체 리캡을 바로 보여줍니다
 const BASE=location.pathname.replace(/[^/]*$/,'');
 const link=()=>/^https?:$/.test(location.protocol)&&!self.claude?location.origin+BASE+'share/'+pack.id+(vow?'?vow='+vow:''):'';
 const words=()=>[t('shareText',pack.id,pack.year,pack.name.join(' ')),...pack.st.slice(0,3).map(x=>x.join(': ')),link()].filter(Boolean).join('\n');
@@ -521,7 +520,8 @@ $('send').addEventListener('click',async()=>{
 });
 $('text').addEventListener('click',async()=>tell(t(await copy()?'copied':'copyFail')));
 $('shape').addEventListener('click',e=>{const s=e.target.dataset.s;if(s&&s!==shape){shape=s;render()}});
-$('stage').addEventListener('click',e=>{if(!e.target.closest('#share'))return;auto=false;tick();tell('');$('sheet').showModal();render()});
+const sheet=()=>{tell('');$('sheet').showModal();render()};
+$('stage').addEventListener('click',e=>{if(e.target.closest('#share')){auto=false;tick();sheet()}});
 $('done').addEventListener('click',()=>$('sheet').close());
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
 new MutationObserver(()=>{if($('sheet').open)render()}).observe(document.documentElement,{attributeFilter:['data-mode']});
@@ -557,21 +557,23 @@ $('stage').style.touchAction='pan-y';
 addEventListener('keydown',e=>{if($('deck').hidden||$('sheet').open)return;if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);else if(e.key==='Escape')close()});
 /* ---------- 공유 주소: /share/아이디 ----------
    GitHub Pages에는 그런 파일이 없으므로 404.html이 ?share=아이디로 넘겨주고, 여기서 주소를 되돌려 놓습니다 */
-let seen=null,vurl='';
-const leave=h=>{history.replaceState(null,'',BASE+h);seen=null;$('view').hidden=true};
-async function paintCard(){
-  if(!seen)return;const me=paintCard.t={};A=cards(seen);shape=innerWidth>innerHeight?'wide':'tall';const b=await draw();if(paintCard.t!==me||!b||$('view').hidden)return;
-  URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(b);$('card').src=vurl;$('card').alt=words().split('\n').slice(0,4).join(', ');$('card').hidden=$('full').hidden=false;$('vmsg').textContent='';
+let seen=null;
+const leave=h=>{history.replaceState(null,'',BASE+h);seen=null;$('view').hidden=true;$('vcard').replaceChildren();$('bg').className=''};
+function paintCard(){ // 리캡의 마지막 카드를 그대로 보여주고, 버튼만 받는 사람에게 맞게 바꿉니다
+  if(!seen)return;const C=cards(seen),b=document.createElement('div');$('vcard').innerHTML=C[C.length-1].h;$('vwait').hidden=true;$('bg').className='p3';
+  b.innerHTML=`<button type="button" id="full">${t('viewFull')}</button><div class="duo"><button type="button" class="mine">${t('viewMine')}</button></div>`;const s=$('vcard').querySelector('#share');s.replaceWith(b);b.lastChild.append(s);
 }
 async function view(id,v){
-  history.replaceState(null,'',`${BASE}share/${id}${v?'?vow='+v:''}`);$('home').hidden=true;$('view').hidden=false;$('vmsg').textContent=t('viewLoad',id);
-  try{const d=await load(id,()=>{});if($('view').hidden)return;if(!d.total&&!d.prTotal&&!d.repoTotal)$('vmsg').textContent=t('empty',id,YEAR);else{seen=d;vow=v;await paintCard()}}
+  history.replaceState(null,'',`${BASE}share/${id}${v?'?vow='+v:''}`);$('home').hidden=true;$('view').hidden=$('vwait').hidden=false;$('vmsg').textContent=t('loading',id,YEAR);
+  try{const d=await load(id,()=>{});if($('view').hidden)return;if(!d.total&&!d.prTotal&&!d.repoTotal)$('vmsg').textContent=t('empty',id,YEAR);else{seen=d;vow=v;paintCard()}}
   catch(e){if(!e.say&&!(e instanceof TypeError))console.error(e);$('vmsg').textContent=e.say?t(...e.say):t(e instanceof TypeError?'offline':'broken')}
 }
-$('full').addEventListener('click',()=>{const d=seen;leave('#'+d.id);open(d,1)});
-$('mine').addEventListener('click',()=>{leave('');vow=null;$('home').hidden=false;$('gid').focus()});
-let wideNow=innerWidth>innerHeight;addEventListener('resize',()=>{const w=innerWidth>innerHeight;if(w!==wideNow){wideNow=w;paintCard()}});
-addEventListener('lang',()=>paintCard());new MutationObserver(()=>paintCard()).observe(document.documentElement,{attributeFilter:['data-mode']});
+$('view').addEventListener('click',e=>{
+  if(e.target.closest('#full')){const d=seen;leave('#'+d.id);open(d,1)}
+  else if(e.target.closest('.mine')){leave('');vow=null;$('home').hidden=false;$('gid').focus()}
+  else if(e.target.closest('#share'))sheet();
+});
+addEventListener('lang',paintCard);
 const asked=new URLSearchParams(location.search),guest=asked.get('share')||'';
 if(!self.claude&&/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(guest))view(guest,Object.hasOwn(I18N.en.vow,asked.get('vow')||'')?asked.get('vow'):null);
 else if(!self.claude){const go=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(h)){if(!$('deck').hidden)close();$('gid').value=h;start(h)}};addEventListener('hashchange',go);go()}
