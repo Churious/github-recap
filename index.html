@@ -218,12 +218,40 @@ const now=kst(Date.now()/1e3),YEAR=now.getUTCMonth()?now.getUTCFullYear():now.ge
 
 /* ---------- GitHub에서 가져오기 ---------- */
 const PAGES=5;
+// 새로고침할 때마다 한도를 쓰지 않도록, 한 해를 다 읽은 결과는 이 브라우저에 1시간만 둡니다
+async function recall(id,step){
+  const key='recap-data-'+id.toLowerCase();
+  try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.v===1&&x.d.year===YEAR&&Date.now()-x.at<36e5)return x.d}catch{}
+  const d=await load(id,step);
+  try{for(const k of Object.keys(localStorage))if(k.startsWith('recap-data-'))localStorage.removeItem(k);if(d.whole&&!d.partial)localStorage.setItem(key,JSON.stringify({v:1,at:Date.now(),d}))}catch{}
+  return d;
+}
 async function api(path){
   const r=await fetch('https://api.github.com/search/'+path,{headers:{Accept:'application/vnd.github+json'}});
   if(r.ok)return r.json();
   if(r.status===422)throw{say:['notFound']};
   if(r.status===403||r.status===429){const s=Math.ceil(r.headers.get('x-ratelimit-reset')-Date.now()/1e3);throw{soft:1,say:['limited',s>0&&s<3700?s:60]}}
   throw{soft:1,say:['down',r.status]};
+}
+const stamp=x=>Math.floor(Date.parse(x.commit.author.date)/1e3);
+// 검색 결과의 양 끝(old, 최근) 사이에 빠진 커밋을 저장소별 커밋 목록으로 채웁니다. 이 목록은 검색과 한도가 따로입니다(1시간에 60회)
+async function fill(known,old,c,e,step){
+  const CALLS=46,from=Math.max(...old.map(stamp)),to=Math.min(...c.items.map(stamp)),iso=s=>new Date(s*1e3).toISOString().slice(0,19)+'Z',lost=c.total_count-known.length;
+  if(lost/100>CALLS*.8)return null;
+  // 가운데에서만 쓴 저장소를 놓치지 않도록 그 기간의 한가운데를 한 번 더 검색합니다
+  const mid=(await api(`commits?q=author:${e}+is:public+author-date:${encodeURIComponent(iso(from)+'..'+iso(to))}&sort=author-date&order=desc&per_page=100&page=${Math.min(10,Math.floor(lost/200)+1)}`).catch(()=>({items:[]}))).items;
+  const all=new Map(),add=(x,repository)=>all.set(repository.full_name+x.sha,{...x,repository});for(const x of[...known,...mid])add(x,x.repository);
+  // 아이디로 거르면 빠지는 커밋이 있어, 그 저장소에서 실제로 쓴 이메일로 찾습니다
+  const R=new Map([...known,...mid].map(x=>[x.repository.full_name,x.repository])),pairs=tally([...known,...mid],x=>x.repository.full_name+' '+x.commit.author.email).slice(0,24).map(([k])=>[k.slice(0,k.indexOf(' ')),k.slice(k.indexOf(' ')+1)]);
+  let left=CALLS,stop=false;
+  const page=async([full,mail],n)=>{if(stop||left--<1){stop=true;return 0}
+    const r=await fetch(`https://api.github.com/repos/${full}/commits?author=${encodeURIComponent(mail)}&since=${iso(from-86400)}&until=${iso(to+604800)}&per_page=100&page=${n}`,{signal:AbortSignal.timeout(15000)}).catch(()=>null);
+    if(!r||r.status===403||r.status===429){stop=true;return 0}if(!r.ok)return 0;
+    for(const x of await r.json()){const s=stamp(x);if(s>=from&&s<=to)add(x,R.get(full))}step();return+(r.headers.get('link')?.match(/[?&]page=(\d+)>; rel="last"/)?.[1]||1)};
+  const run=async(L,f)=>{for(let i=0;i<L.length&&!stop;i+=8)await Promise.all(L.slice(i,i+8).map(f))},rest=[];
+  await run(pairs,async p=>{const n=await page(p,1);for(let k=2;k<=n;k++)rest.push([p,k])});
+  if(rest.length>left)return null;await run(rest,([p,k])=>page(p,k));
+  return[...all.values()];
 }
 async function load(id,step){
   const y=YEAR,span=encodeURIComponent(`${y}-01-01T00:00:00+09:00..${y}-12-31T23:59:59+09:00`),e=encodeURIComponent(id);
@@ -232,18 +260,23 @@ async function load(id,step){
   const pq=n=>`issues?q=author:${e}+is:public+type:pr+created:${span}&sort=created&order=desc&per_page=100&page=${n}`;
   const [c,p,r]=await Promise.all([get(cq(1)),get(pq(1)),get(`repositories?q=user:${e}+is:public+created:${span}&per_page=100`)]);
   const more=[];
-  const pp=Math.min(2,Math.ceil(p.total_count/100)||1),cp=Math.ceil(c.total_count/100); // 검색은 1분에 10회까지라, 그 안에 다 들어오면 한 해를 모두 읽고 아니면 최근 것만 읽습니다
-  for(let n=2;n<=(cp<=9-pp?cp:PAGES);n++)more.push([c,cq(n)]);
+  const pp=Math.min(2,Math.ceil(p.total_count/100)||1),cp=Math.ceil(c.total_count/100); // 검색은 1분에 10회까지라, 넘치면 양 끝만 검색하고 가운데는 fill()이 저장소별로 읽습니다
+  const big=cp>9-pp;for(let n=2;n<=(big?PAGES:cp);n++)more.push([c,cq(n)]);
   for(let n=2;n<=pp;n++)more.push([p,pq(n)]);
   all+=more.length;
   await Promise.all(more.map(async([to,q])=>{const got=(await get(q)).items;to.items=to.items.concat(got)}));
-  const T=s=>Math.floor(Date.parse(s)/1e3),row=x=>[T(x.commit.author.date),x.repository.name,x.commit.message.split('\n')[0],x.parents.length>1?1:0,x.sha],C=c.items.map(row).sort((a,b)=>a[0]-b[0]);
-  let old=[];if(c.total_count>C.length)old=(await get(cq(1).replace('order=desc','order=asc').replace('per_page=100','per_page=10')).catch(()=>({items:[]}))).items; // 최근 500개보다 앞선 올해 첫 커밋
+  const row=x=>[stamp(x),x.repository.name,x.commit.message.split('\n')[0],x.parents.length>1?1:0,x.sha],order=(a,b)=>a[0]-b[0],T=s=>Math.floor(Date.parse(s)/1e3);
+  let C=c.items.map(row).sort(order),old=[],whole=!big,thin=false;
+  if(big){
+    old=(await Promise.all(Array.from({length:3-pp},(_,i)=>get(cq(i+1).replace('order=desc','order=asc')).catch(()=>({items:[]}))))).flatMap(x=>x.items);
+    const got=old.length&&await fill([...old,...c.items],old,c,e,()=>step(1)).catch(()=>null);
+    if(got&&got.length>=c.total_count*.9){C=got.map(row).sort(order);whole=true;thin=got.length<c.total_count*.98}
+  }
   const info=Object.fromEntries([...c.items,...old].map(x=>[x.repository.name,[x.repository.full_name,x.repository.description||'']]).reverse()),star=info[tally(C,x=>x[1])[0]?.[0]]?.[0],face=c.items.find(x=>x.author)?.author.avatar_url||p.items[0]?.user?.avatar_url||r.items[0]?.owner?.avatar_url;
-  const avatar=face&&face+(face.includes('?')?'&':'?')+'s=240',first=old.length?old.map(row):c.total_count>C.length?[]:C;
+  const avatar=face&&face+(face.includes('?')?'&':'?')+'s=240',first=whole?C:old.map(row);
   const [shot,a,b]=await Promise.all([star?findShot(star):null,findCode(first,info),findCode([...C].reverse(),info),avatar&&picture(avatar)]);
   return{avatar,shot,code:[a,b],id:c.items[0]?.author?.login||id,year:y,day:Math.floor(Date.now()/1e3),total:c.total_count,prTotal:p.total_count,repoTotal:r.total_count,
-    partial:c.incomplete_results||p.incomplete_results||r.incomplete_results,
+    whole,partial:thin||c.incomplete_results||p.incomplete_results||r.incomplete_results,
     commits:C,
     prs:p.items.map(x=>[T(x.created_at),x.pull_request?.merged_at?T(x.pull_request.merged_at):0,x.repository_url.split('/').pop(),x.title]).sort((a,b)=>a[0]-b[0]),
     repos:r.items.map(x=>[x.name,x.language||'']),info};
@@ -277,7 +310,7 @@ async function findShot(full){ // README에 넣은 첫 화면 이미지를 찾�
 /* ---------- 통계 ---------- */
 const tally=(a,f)=>{const m=new Map;for(const x of a){const k=f(x);m.set(k,(m.get(k)||0)+1)}return[...m].sort((a,b)=>b[1]-a[1])};
 function stats(d){
-  const C=d.commits,o={cut:d.total>C.length};
+  const C=d.commits,o={cut:!d.whole&&d.total>C.length};
   o.months=Array(12).fill(0);o.days=Array(7).fill(0);o.hours=Array(24).fill(0);const q=[0,0,0,0];
   for(const c of C){const t=kst(c[0]);o.months[t.getUTCMonth()]++;o.days[(t.getUTCDay()+6)%7]++;q[t.getUTCHours()/6|0]++;o.hours[t.getUTCHours()]++}
   o.top=tally(C,c=>c[1])[0]?.[0];
@@ -536,7 +569,7 @@ async function start(raw){
   if(!/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(id)){say('badId');$('gid').focus();return}
   if(busy)return;busy=true;$('go').disabled=true;say('loading',id,YEAR);
   try{
-    const d=await load(id,p=>$('go').textContent=Math.round(p*100)+'%');
+    const d=await recall(id,p=>$('go').textContent=Math.round(p*100)+'%');
     if(!d.total&&!d.prTotal&&!d.repoTotal)say('empty',id,YEAR);
     else{open(d);say('publicOnly')}
   }catch(e){
@@ -566,7 +599,7 @@ function paintCard(){ // 리캡의 마지막 카드를 그대로 보여주고, �
 }
 async function view(id,v){
   history.replaceState(null,'',`${BASE}share/${id}${v?'?vow='+v:''}`);$('home').hidden=true;$('view').hidden=$('vwait').hidden=false;$('vmsg').textContent=t('loading',id,YEAR);
-  try{const d=await load(id,()=>{});if($('view').hidden)return;if(!d.total&&!d.prTotal&&!d.repoTotal)$('vmsg').textContent=t('empty',id,YEAR);else{seen=d;vow=v;paintCard()}}
+  try{const d=await recall(id,()=>{});if($('view').hidden)return;if(!d.total&&!d.prTotal&&!d.repoTotal)$('vmsg').textContent=t('empty',id,YEAR);else{seen=d;vow=v;paintCard()}}
   catch(e){if(!e.say&&!(e instanceof TypeError))console.error(e);$('vmsg').textContent=e.say?t(...e.say):t(e instanceof TypeError?'offline':'broken')}
 }
 $('view').addEventListener('click',e=>{
